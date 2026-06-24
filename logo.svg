@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 70" width="320" height="70">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&amp;family=Manrope:wght@600&amp;display=swap');
+      .mark { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; }
+      .word-beauty { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-style: italic; }
+      .word-os { font-family: 'Manrope', system-ui, sans-serif; font-weight: 700; letter-spacing: 0.04em; }
+    </style>
+  </defs>
+
+  <!-- Monogram B -->
+  <rect x="0" y="0" width="60" height="60" rx="14" fill="#1B1B1B"/>
+  <text x="30" y="46" class="mark" font-size="42" fill="#B88A5A" text-anchor="middle">B</text>
+
+  <!-- Wordmark -->
+  <text x="76" y="40" class="word-beauty" font-size="28" fill="#1B1B1B">Beauty</text>
+  <text x="186" y="40" class="word-os" font-size="24" fill="#B88A5A">OS</text>
+
+  <!-- Tagline subtle line -->
+  <line x1="76" y1="50" x2="226" y2="50" stroke="#B88A5A" stroke-width="1" opacity="0.4"/>
+  <text x="76" y="62" font-family="Manrope, sans-serif" font-size="8" letter-spacing="0.18em" fill="#6D6D6D" font-weight="600">SALÕES · PORTUGAL</text>
+</svg>

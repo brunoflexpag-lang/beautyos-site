@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- ── SEO básico ── -->
+<title>BeautyOS · Site Profissional para Salões em Portugal</title>
+<meta name="description" content="Site profissional + sistema de gestão para salões, barbearias, nail designers e clínicas de estética em Portugal. Mais clientes, menos caos. A partir de 299€.">
+<meta name="keywords" content="site para salão, sistema de gestão salão, marcações online salão, software cabeleireiro Portugal, agenda online barbearia, site nail designer, gestão estética">
+<meta name="author" content="BeautyOS">
+<link rel="canonical" href="https://beautyos.pt/">
+
+<!-- ── Open Graph (WhatsApp, Facebook, LinkedIn) ── -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://beautyos.pt/">
+<meta property="og:title" content="BeautyOS · Site Profissional para Salões em Portugal">
+<meta property="og:description" content="Mais clientes, menos caos. Site + sistema de gestão para salões, barbearias e estética. A partir de 299€.">
+<meta property="og:image" content="https://beautyos.pt/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:site_name" content="BeautyOS">
+
+<!-- ── Twitter Card ── -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BeautyOS · Site Profissional para Salões">
+<meta name="twitter:description" content="Mais clientes, menos caos. Site + sistema de gestão para salões em Portugal.">
+<meta name="twitter:image" content="https://beautyos.pt/og-image.jpg">
+
+<!-- ── Favicon ── -->
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+<!-- ── Theme color ── -->
+<meta name="theme-color" content="#F7F4EF">
+
+<!-- ── Structured Data (Schema.org) ── -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "BeautyOS · Site Profissional para Salões",
+  "description": "Site profissional + sistema de gestão para salões, barbearias, nail designers e clínicas de estética em Portugal.",
+  "brand": { "@type": "Brand", "name": "BeautyOS" },
+  "offers": {
+    "@type": "Offer",
+    "price": "299",
+    "priceCurrency": "EUR",
+    "availability": "https://schema.org/InStock",
+    "url": "https://beautyos.pt/"
+  },
+  "areaServed": "PT"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+
+<!-- ── Google Analytics 4 ── -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N7M96FKHHV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N7M96FKHHV');
+</script>
+
+<!-- ── Supabase ── -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+  :root{
+    --bg:#F7F4EF;
+    --card:#FFFFFF;
+    --ink:#1B1B1B;
+    --dim:#6D6D6D;
+    --accent:#B88A5A;
+    --accent-soft:#EFE3D3;
+    --line:#E6DFD6;
+    --danger:#A85C4A;
+    --paper:#FDFBF6;
+    --wa:#E7F6E2;
+    --sys:#2a8a7e;
+    --sys-soft:#e8f5f3;
+    --sys-dark:#1d6b61;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:'Manrope',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  ::selection{background:var(--accent-soft);color:var(--ink)}
+  .display{font-family:'Playfair Display',serif;font-weight:600;line-height:1.08;letter-spacing:-.01em}
+  .display em{font-style:italic;color:var(--accent);font-weight:500}
+  .hand{font-family:'Caveat',cursive}
+
+  .urgency{
+    background:var(--ink);color:var(--bg);font-size:.75rem;font-weight:500;
+    text-align:center;padding:.6rem 1rem;letter-spacing:.08em;
+  }
+  .urgency b{color:var(--accent);font-weight:600}
+
+  /* ── HERO ── */
+  .hero{
+    min-height:92svh;display:flex;flex-direction:column;justify-content:center;
+    padding:clamp(1.4rem,5vw,5.5rem);position:relative;
+    background:radial-gradient(900px 600px at 90% -10%, var(--accent-soft), transparent 65%),var(--bg);
+  }
+  .eyebrow{font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:1.3rem}
+  .hero h1{font-size:clamp(2.6rem,7.5vw,5.4rem);max-width:16ch}
+  .hit{display:block;overflow:hidden}
+  .hit span{display:block;will-change:transform}
+  .hero-sub{margin:1.7rem 0 0;max-width:50ch;font-size:clamp(1rem,1.8vw,1.2rem);line-height:1.6;font-weight:500}
+  .hero-support{margin-top:.7rem;color:var(--dim);font-size:.95rem;max-width:52ch;line-height:1.6}
+  .hero-ctas{display:flex;gap:1rem;margin-top:2.4rem;flex-wrap:wrap;align-items:center}
+  .btn{
+    font:inherit;font-weight:600;text-decoration:none;cursor:pointer;border:none;
+    border-radius:99px;display:inline-flex;align-items:center;gap:.6rem;
+    transition:background .3s cubic-bezier(.22,1,.36,1),color .3s,border-color .3s,transform .3s;
+  }
+  .btn-primary{background:var(--ink);color:#fff;font-size:.95rem;padding:1.05rem 2.1rem}
+  .btn-primary:hover{background:var(--accent);transform:translateY(-2px)}
+  .btn-secondary{color:var(--ink);border:1px solid var(--accent);font-size:.92rem;padding:1rem 1.9rem;background:transparent}
+  .btn-secondary:hover{background:var(--accent-soft)}
+
+  .proof-strip{display:flex;margin-top:3rem;flex-wrap:wrap;border-top:1px solid var(--line)}
+  .proof-strip .p{padding:1.2rem 2.2rem 1.2rem 0;margin-right:2.2rem;display:flex;flex-direction:column;gap:.3rem}
+  .proof-strip .p + .p{border-left:1px solid var(--line);padding-left:2.2rem}
+  .proof-strip b{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:600}
+  .proof-strip small{color:var(--dim);font-size:.78rem;line-height:1.5}
+
+  .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:1rem 0;background:var(--card)}
+  .marquee-track{display:inline-block;will-change:transform}
+  .marquee span{font-family:'Playfair Display',serif;font-style:italic;font-size:1.05rem;color:var(--dim);margin:0 1.6rem}
+  .marquee span i{color:var(--accent);font-style:normal;margin-right:1.6rem;font-size:.6rem;vertical-align:middle}
+
+  section{padding:clamp(4rem,9vw,7.5rem) clamp(1.4rem,5vw,5.5rem);position:relative}
+  .sec-eyebrow{font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h2.display{font-size:clamp(2rem,5vw,3.6rem);margin:1rem 0 1rem;max-width:24ch}
+  .sec-sub{color:var(--dim);max-width:54ch;line-height:1.7;font-size:.98rem}
+
+  /* ════ TRANSFORMAÇÃO · cartões realistas ════ */
+  .pin-section{padding:0}
+  .pin-stage{
+    min-height:100svh;display:flex;align-items:center;justify-content:center;
+    position:relative;overflow:hidden;background:linear-gradient(var(--bg), #F1EBE2);
+  }
+  .pin-inner{width:min(1180px,96vw);text-align:center}
+  .pin-title{font-size:clamp(1.9rem,5vw,3.4rem);margin-bottom:2.2rem}
+  .pin-title .t-depois{color:var(--accent);font-style:italic;font-weight:500;opacity:.3}
+  .stage-grid{position:relative;height:min(78vh,680px)}
+  .real-card{position:absolute;will-change:transform,opacity;text-align:left;width:min(46vw,260px)}
+
+  /* ── Instagram DM realista ── */
+  .ig{
+    background:#fff;border-radius:18px;
+    box-shadow:0 16px 44px rgba(27,27,27,.12);overflow:hidden;
+  }
+  .ig-head{
+    display:flex;align-items:center;gap:.55rem;padding:.6rem .85rem;
+    background:linear-gradient(90deg,#833ab4,#fd1d1d,#fcb045);
+  }
+  .ig-back{color:#fff;font-size:.85rem;font-weight:700;margin-right:.1rem;opacity:.9}
+  .ig-avatar{
+    width:30px;height:30px;border-radius:50%;flex-shrink:0;
+    background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);
+    padding:2px;
+  }
+  .ig-avatar i{display:block;width:100%;height:100%;border-radius:50%;background:#c8a0d8}
+  .ig-head-info{flex:1;line-height:1.1}
+  .ig-head-info b{display:block;font-size:.72rem;color:#fff;font-weight:700}
+  .ig-head-info small{font-size:.58rem;color:rgba(255,255,255,.8)}
+  .ig-notif{background:#fff;border-radius:12px;padding:2px 7px;display:flex;align-items:center;gap:3px}
+  .ig-notif span:first-child{font-size:.62rem;color:#fd1d1d}
+  .ig-notif span:last-child{font-size:.62rem;font-weight:800;color:#fd1d1d}
+  .ig-body{padding:.7rem .85rem .6rem;background:#fafafa;display:flex;flex-direction:column;gap:.38rem}
+  .ig-ts{text-align:center;font-size:.55rem;color:#bbb;margin-bottom:.2rem}
+  .bubble{
+    background:#efefef;border-radius:16px 16px 16px 4px;
+    padding:.42rem .8rem;font-size:.74rem;color:#111;width:fit-content;max-width:88%;line-height:1.35;
+  }
+  .bubble+.bubble{border-radius:4px 16px 16px 4px}
+  .ig-reply{
+    display:flex;align-items:center;gap:.5rem;padding:.5rem .85rem;
+    background:#fff;border-top:1px solid #efefef;
+  }
+  .ig-reply-box{flex:1;background:#efefef;border-radius:20px;padding:.32rem .75rem;font-size:.62rem;color:#aaa}
+  .ig-reply-icons{display:flex;gap:.55rem;font-size:.85rem}
+
+  /* ── WhatsApp realista ── */
+  .wa{
+    background:#fff;border-radius:18px;
+    box-shadow:0 16px 44px rgba(27,27,27,.12);overflow:hidden;
+  }
+  .wa-head{
+    display:flex;align-items:center;gap:.5rem;padding:.6rem .85rem;
+    background:#075e54;
+  }
+  .wa-back{color:#fff;font-size:.85rem;font-weight:700;opacity:.9}
+  .wa-avatar{width:30px;height:30px;border-radius:50%;background:#25d366;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;font-size:.7rem;color:#fff;font-weight:700}
+  .wa-info{flex:1;line-height:1.1}
+  .wa-info b{display:block;font-size:.72rem;color:#fff;font-weight:700}
+  .wa-info small{font-size:.58rem;color:rgba(255,255,255,.75)}
+  .wa-icons{display:flex;gap:.7rem;font-size:.82rem;color:#fff;opacity:.9}
+  .wa-notif{background:#25d366;border-radius:10px;padding:1px 6px;font-size:.6rem;font-weight:800;color:#fff}
+  .wa-body{
+    padding:.75rem .85rem;display:flex;flex-direction:column;gap:.45rem;
+    background:#e5ddd5;
+    background-image:url("data:image/svg+xml,%3Csvg width='52' height='52' viewBox='0 0 52 52' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c8bfb0' fill-opacity='0.3'%3E%3Cpath d='M26 0l2 4h4l-3 3 1 4-4-2-4 2 1-4-3-3h4zm0 48l2 4h4l-3 3 1 4-4-2-4 2 1-4-3-3h4z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .wa-bubble{
+    background:#fff;border-radius:0 8px 8px 8px;
+    padding:.42rem .75rem .28rem;max-width:88%;
+    box-shadow:0 1px 2px rgba(0,0,0,.08);align-self:flex-start;
+  }
+  .wa-bubble p{font-size:.74rem;color:#111;line-height:1.35}
+  .wa-bubble .wa-time{font-size:.55rem;color:#aaa;text-align:right;margin-top:2px}
+  .wa-bubble+.wa-bubble{border-radius:8px}
+  .wa-footer{
+    display:flex;align-items:center;gap:.5rem;padding:.5rem .85rem;
+    background:#f0f0f0;
+  }
+  .wa-input{flex:1;background:#fff;border-radius:20px;padding:.32rem .75rem;font-size:.62rem;color:#aaa}
+  .wa-send{width:28px;height:28px;border-radius:50%;background:#075e54;display:flex;align-items:center;justify-content:center;font-size:.65rem;color:#fff}
+
+  /* Agenda de papel — caderno espiral realista */
+  .paper{
+    background:#fffef8;border-radius:6px 14px 14px 6px;
+    box-shadow:0 16px 44px rgba(27,27,27,.12);
+    position:relative;overflow:hidden;
+  }
+  .paper-spiral{
+    height:22px;background:#ddd8cc;display:flex;align-items:center;
+    padding:0 1rem;gap:10px;border-bottom:1px solid #c8c0b0;
+  }
+  .paper-spiral i{width:14px;height:14px;border-radius:50%;border:2.5px solid #9a9488;
+    background:#fffef8;display:block;flex-shrink:0}
+  .paper-inner{
+    background:repeating-linear-gradient(#fffef8 0px,#fffef8 27px,#c0d4e8 28px);
+    padding:.7rem 1rem .9rem 2.4rem;position:relative;min-height:110px;
+  }
+  .paper-inner::before{content:"";position:absolute;left:1.8rem;top:0;bottom:0;width:1px;background:rgba(220,100,100,.4)}
+  .paper h5{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:.3rem;font-family:'Manrope',sans-serif;position:relative}
+  .paper .hand{font-size:1.2rem;line-height:28px;color:#2a2a40;position:relative}
+  .paper .hand .q{color:var(--danger)}
+  .paper .hand .riscado{text-decoration:line-through;color:#bbb}
+
+  /* Fechamento manual — recibo/nota fiscal */
+  .sheet{
+    background:#fffef8;border-radius:10px;
+    box-shadow:0 16px 44px rgba(27,27,27,.1);overflow:hidden;
+  }
+  .sheet-head{background:var(--ink);padding:.55rem .9rem;display:flex;align-items:center;justify-content:space-between}
+  .sheet-head span{font-size:.6rem;color:rgba(255,255,255,.7);letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+  .sheet-head b{font-size:.62rem;color:var(--accent);font-weight:700}
+  .sheet-body{padding:.7rem .9rem}
+  .sheet h5{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);font-weight:700;margin-bottom:.4rem;font-family:'Manrope',sans-serif}
+  .sheet .hand{font-size:1.15rem;line-height:1.55;color:#3a3a3a}
+  .sheet .row{display:flex;justify-content:space-between;padding:2px 0}
+  .sheet .total{border-top:2px solid #2a2a2a;margin-top:.25rem;padding-top:.25rem;font-weight:700;font-size:1.25rem}
+
+  .r1{top:0;left:1%;transform:rotate(-4deg)}
+  .r2{top:4%;right:2%;transform:rotate(3deg)}
+  .r3{bottom:6%;left:8%;transform:rotate(-2deg)}
+  .r4{bottom:0;right:10%;transform:rotate(3deg)}
+
+  /* Resultado: o site (o produto) */
+  .site-frame{
+    position:absolute;inset:0;margin:auto;width:min(920px,96vw);height:min(620px,72vh);
+    background:var(--card);border:1px solid var(--accent-soft);border-radius:18px;
+    box-shadow:0 28px 70px rgba(27,27,27,.14);overflow:hidden;text-align:left;
+    opacity:0;transform:scale(.9) translateY(60px);will-change:transform,opacity;
+    display:flex;flex-direction:column;
+  }
+  .browser-bar{
+    display:flex;align-items:center;gap:.5rem;padding:.6rem .9rem;
+    background:var(--bg);border-bottom:1px solid var(--line);
+  }
+  .browser-bar .dots{display:flex;gap:.3rem}
+  .browser-bar .dots i{width:8px;height:8px;border-radius:50%;background:var(--line);display:block}
+  .browser-bar .url{
+    flex:1;text-align:center;font-size:.7rem;color:var(--dim);
+    background:var(--card);border:1px solid var(--line);border-radius:99px;padding:.25rem .8rem;
+  }
+  .site-hero{padding:2rem 1.6rem 1.8rem;background:radial-gradient(400px 200px at 85% 0%, var(--accent-soft), transparent 70%)}
+  .site-hero small{font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .site-hero h3{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:600;margin:.5rem 0 .9rem}
+  .site-hero .mini-btn{
+    display:inline-block;background:var(--ink);color:#fff;font-size:.7rem;font-weight:600;
+    padding:.5rem 1.1rem;border-radius:99px;
+  }
+  .site-chips{display:flex;gap:.5rem;flex-wrap:wrap;padding:0 1.6rem 1.5rem}
+  .site-chips span{
+    font-size:.64rem;font-weight:600;color:var(--accent);
+    background:var(--accent-soft);border-radius:99px;padding:.32rem .75rem;
+  }
+
+  /* ════ FAIXA DE PREÇO ════ */
+  .price-band{
+    background:var(--ink);color:var(--bg);text-align:center;
+    padding:clamp(3rem,7vw,5rem) clamp(1.4rem,5vw,5.5rem);
+  }
+  .price-band .sec-eyebrow{color:var(--accent)}
+  .price-band h3{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,4vw,2.6rem);font-weight:600;margin:.9rem 0 1.6rem}
+  .band-prices{display:flex;justify-content:center;gap:clamp(2rem,6vw,4.5rem);flex-wrap:wrap}
+  .band-prices .b .val{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,6vw,3.4rem);font-weight:600;color:#fff}
+  .band-prices .b .val span{font-size:1.1rem}
+  .band-prices .b .lbl{color:rgba(247,244,239,.65);font-size:.8rem;margin-top:.3rem}
+
+  /* ════ DEMONSTRAÇÃO INTERATIVA ════ */
+  .tabs{display:flex;gap:.5rem;margin:2.4rem 0 1.4rem;flex-wrap:wrap}
+  .tab{
+    font:inherit;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    padding:.75rem 1.5rem;border-radius:99px;border:1px solid var(--line);
+    background:transparent;color:var(--dim);cursor:pointer;
+    transition:all .3s cubic-bezier(.22,1,.36,1);
+  }
+  .tab:hover{border-color:var(--accent)}
+  .tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .panel{display:none}
+  .panel.active{display:block}
+
+  /* ════ PROVA SOCIAL ════ */
+  .social{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .social-card{
+    max-width:560px;margin:2.4rem 0 0;background:var(--bg);
+    border:1px solid var(--line);border-radius:22px;padding:2rem clamp(1.4rem,4vw,2.2rem);
+    will-change:transform,opacity;
+  }
+  .social-card h3{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:600;margin-bottom:1rem}
+  .status{display:flex;gap:1.6rem;margin-bottom:1.6rem;flex-wrap:wrap}
+  .status span{display:flex;align-items:center;gap:.5rem;font-size:.82rem;color:var(--dim);font-weight:600}
+  .status span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .social-card .btns{display:flex;gap:.8rem;flex-wrap:wrap}
+
+  /* ════ OFERTA ════ */
+  .offer{text-align:center}
+  .offer h2{margin-left:auto;margin-right:auto}
+  .offer-card{
+    max-width:580px;margin:2.6rem auto 0;background:var(--card);
+    border:1px solid var(--line);border-radius:26px;
+    padding:2.4rem clamp(1.4rem,4vw,2.6rem);text-align:left;will-change:transform,opacity;
+  }
+  .offer-tag{font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .offer-card .product{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,4vw,2rem);font-weight:600;margin:.7rem 0 1rem}
+  .price-row{display:flex;gap:2.2rem;margin:0 0 .4rem;flex-wrap:wrap}
+  .price-block .val{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,6vw,3rem);font-weight:600}
+  .price-block .val span{font-size:1rem}
+  .price-block .lbl{color:var(--dim);font-size:.8rem;margin-top:.2rem}
+  .bonus-label{
+    margin:1.6rem 0 .4rem;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--accent);font-weight:700;
+  }
+  .stack{list-style:none;margin:0 0 2rem}
+  .stack li{display:flex;gap:.8rem;align-items:flex-start;padding:.55rem 0;font-size:.92rem;border-top:1px solid var(--line)}
+  .stack li::before{content:"✓";color:var(--accent);font-weight:700;flex-shrink:0}
+  .offer .btn-primary{width:100%;justify-content:center;font-size:1rem;border-radius:16px}
+  .micro{display:block;text-align:center;color:var(--dim);font-size:.75rem;margin-top:1rem}
+
+
+  /* ════ FAQ ════ */
+  .faq-list{max-width:760px;margin-top:2.4rem}
+  details{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    margin-bottom:.8rem;overflow:hidden;
+  }
+  details summary{
+    list-style:none;cursor:pointer;padding:1.3rem 1.5rem;
+    font-weight:700;font-size:.97rem;display:flex;justify-content:space-between;
+    align-items:center;gap:1rem;
+  }
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{
+    content:"+";font-family:'Playfair Display',serif;font-size:1.4rem;
+    color:var(--accent);transition:transform .3s cubic-bezier(.22,1,.36,1);flex-shrink:0;
+  }
+  details[open] summary::after{transform:rotate(45deg)}
+  details .a{padding:0 1.5rem 1.4rem;color:var(--dim);font-size:.92rem;line-height:1.7}
+  details .a b{color:var(--ink)}
+
+  .final{text-align:center}
+  .final h2{margin:1rem auto}
+  .final p{color:var(--dim);max-width:52ch;margin:0 auto 2.2rem;line-height:1.7}
+
+  .sticky-cta{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    background:rgba(247,244,239,.95);backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);
+    padding:.7rem 1.1rem calc(.7rem + env(safe-area-inset-bottom));
+    display:none;align-items:center;justify-content:space-between;gap:.8rem;
+    transform:translateY(110%);
+  }
+  .sticky-cta .s-price{font-size:.7rem;color:var(--dim);line-height:1.35}
+  .sticky-cta .s-price b{color:var(--ink);font-size:.85rem;display:block;font-family:'Playfair Display',serif}
+  .sticky-cta .btn-primary{padding:.8rem 1.4rem;font-size:.82rem;flex-shrink:0}
+
+  footer{padding:2.2rem;text-align:center;color:var(--dim);font-size:.72rem;border-top:1px solid var(--line);background:var(--card)}
+  [data-reveal]{will-change:transform,opacity}
+
+  @media (max-width:768px){
+    .stage-grid{position:static;height:auto;display:flex;flex-direction:column;gap:1rem;align-items:center}
+    .real-card{position:relative;inset:auto;transform:none;width:100%;max-width:340px}
+    .site-frame{position:relative;inset:auto;transform:none;opacity:1;width:100%;max-width:340px;margin-top:.4rem}
+    .pin-stage{min-height:0;padding:4rem 1.4rem}
+    .sticky-cta{display:flex}
+    .proof-strip .p{padding-right:1.2rem;margin-right:1.2rem}
+    .proof-strip .p + .p{padding-left:1.2rem}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hit span,[data-reveal],.sticky-cta,.real-card,.site-frame{transform:none!important;opacity:1!important}
+  }
+
+  /* ════ DEMO INTERATIVA · iPhone + ecrãs reconstruídos em HTML/CSS ════ */
+  .shot{background:#EFECE5;border:1px solid var(--line);border-radius:18px;
+        box-shadow:0 20px 55px rgba(27,27,27,.08);
+        display:flex;justify-content:center;align-items:center;
+        padding:clamp(1.5rem,4vw,2.5rem);min-height:680px}
+  .iphone{
+    width:320px;height:640px;background:#1B1B1B;border-radius:48px;padding:14px;
+    box-shadow:0 30px 60px rgba(0,0,0,.22), inset 0 0 0 2px rgba(255,255,255,.05);
+    position:relative;flex-shrink:0;
+  }
+  .iphone::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);
+    width:100px;height:26px;background:#000;border-radius:99px;z-index:3;}
+  .iphone-screen{width:100%;height:100%;background:var(--paper);border-radius:36px;
+    overflow:hidden;position:relative;display:flex;flex-direction:column;}
+  .status-bar{display:flex;justify-content:space-between;align-items:center;
+    padding:16px 26px 0;font-size:.72rem;font-weight:600;color:var(--ink);
+    height:38px;flex-shrink:0;}
+  .status-bar .sb-right{display:flex;gap:4px;align-items:center;font-size:.68rem;letter-spacing:.04em}
+  .status-bar .sb-right svg{width:14px;height:10px;opacity:.85}
+  .app-content{flex:1;overflow:hidden;padding:8px 18px 18px;
+    display:flex;flex-direction:column;gap:12px;}
+
+  /* App header */
+  .app-header{display:flex;justify-content:space-between;align-items:center;padding-top:4px}
+  .app-header .brand{font-family:'Playfair Display',serif;font-weight:600;font-size:1.05rem;
+    color:var(--ink);letter-spacing:-.01em;line-height:1}
+  .app-header .brand small{display:block;font-family:'Manrope',sans-serif;font-size:.62rem;
+    color:var(--dim);font-weight:600;letter-spacing:.08em;margin-top:4px;text-transform:uppercase}
+  .app-header .avatar{width:34px;height:34px;border-radius:50%;background:var(--accent);
+    color:#fff;display:flex;align-items:center;justify-content:center;font-size:.74rem;
+    font-weight:700;letter-spacing:.02em}
+
+  /* Generic card */
+  .app-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px}
+  .app-card.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  /* ── AGENDA ── */
+  .agenda-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
+  .agenda-head h3{font-family:'Playfair Display',serif;font-weight:600;font-size:1rem;line-height:1}
+  .agenda-head .date{font-size:.6rem;color:var(--dim);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .minitabs{display:flex;gap:5px}
+  .minitabs span{font-size:.6rem;padding:5px 11px;border-radius:99px;color:var(--dim);
+    font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .minitabs .on{background:var(--ink);color:#fff}
+  .chips{display:flex;gap:5px;flex-wrap:wrap}
+  .chip{font-size:.6rem;padding:5px 10px;border-radius:99px;border:1px solid var(--line);
+    color:var(--dim);font-weight:700;background:#fff;letter-spacing:.04em}
+  .chip.on{background:var(--accent-soft);color:#7B5A33;border-color:var(--accent);}
+  .appt-list{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 13px}
+  .appt{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+  .appt:last-child{border-bottom:none}
+  .appt .time{font-size:.74rem;font-weight:800;color:var(--ink);min-width:42px;font-variant-numeric:tabular-nums}
+  .appt .meta{flex:1;line-height:1.2}
+  .appt .client{font-size:.76rem;font-weight:700;color:var(--ink)}
+  .appt .service{font-size:.64rem;color:var(--dim);margin-top:1px}
+  .appt .pro{font-size:.55rem;color:var(--accent);font-weight:800;letter-spacing:.1em;
+    text-transform:uppercase;margin-top:3px}
+  .appt .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);margin-top:6px;flex-shrink:0}
+  .appt .dot.b{background:#5B7BC4}
+  .appt .dot.c{background:#7BA37B}
+  .kpi-row{display:flex;gap:8px}
+  .kpi{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 10px}
+  .kpi b{font-family:'Playfair Display',serif;font-size:1.05rem;display:block;line-height:1.1}
+  .kpi small{font-size:.55rem;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;font-weight:700;display:block;margin-top:2px}
+
+  /* ── STAFF (Valentina's mobile dashboard) ── */
+  .greet{font-family:'Playfair Display',serif;font-size:1.35rem;line-height:1.15}
+  .greet em{font-style:italic;color:var(--accent)}
+  .greet small{display:block;font-family:'Manrope',sans-serif;font-size:.66rem;color:var(--dim);
+    font-weight:500;margin-top:3px;letter-spacing:.02em}
+  .hero-card .label{font-size:.55rem;letter-spacing:.12em;opacity:.65;text-transform:uppercase;font-weight:700}
+  .hero-card .num{font-family:'Playfair Display',serif;font-size:1.75rem;margin:3px 0;line-height:1}
+  .hero-card .sub{font-size:.68rem;opacity:.78}
+  .next-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;
+    display:flex;gap:10px;align-items:center}
+  .next-card .av{width:38px;height:38px;border-radius:50%;background:var(--accent-soft);
+    color:var(--accent);display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:.78rem;font-family:'Playfair Display',serif}
+  .next-card .body{flex:1;line-height:1.2}
+  .next-card .title{font-size:.55rem;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;font-weight:800}
+  .next-card .name{font-size:.84rem;font-weight:700;color:var(--ink);margin-top:1px}
+  .next-card .detail{font-size:.66rem;color:var(--dim);margin-top:1px}
+  .next-card .when{font-size:.72rem;font-weight:700;color:var(--ink);text-align:right;line-height:1.2}
+  .next-card .when small{display:block;font-weight:500;color:var(--dim);font-size:.58rem;margin-top:2px}
+  .actions{display:flex;gap:6px}
+  .act{flex:1;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 6px;
+    text-align:center;font-size:.6rem;color:var(--ink);font-weight:700;letter-spacing:.02em}
+  .act.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  /* ── HISTÓRICO ── */
+  .client-head{display:flex;gap:11px;align-items:center}
+  .client-head .av{width:46px;height:46px;border-radius:50%;background:var(--accent-soft);
+    color:var(--accent);display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:1.05rem;font-family:'Playfair Display',serif;flex-shrink:0}
+  .client-head .info{line-height:1.15}
+  .client-head h3{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600}
+  .client-head small{font-size:.62rem;color:var(--dim);display:block;margin-top:2px;letter-spacing:.02em}
+  .visit-list{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 13px}
+  .visit{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+  .visit:last-child{border-bottom:none}
+  .visit .left{font-size:.68rem;line-height:1.25}
+  .visit .date{font-weight:700;color:var(--ink);font-size:.72rem;font-variant-numeric:tabular-nums}
+  .visit .service{color:var(--dim);margin-top:1px;font-size:.64rem}
+  .visit .right{text-align:right;line-height:1.25}
+  .visit .price{font-weight:800;color:var(--ink);font-size:.78rem}
+  .visit .pro{font-size:.54rem;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;font-weight:800;margin-top:2px}
+  .next-hint{background:var(--accent-soft);color:#7B5A33;border-radius:10px;padding:9px 12px;
+    font-size:.66rem;text-align:center;font-weight:700;letter-spacing:.02em}
+
+  /* ── FINANCEIRO ── */
+  .fin-hero{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+  .fin-hero .label{font-size:.55rem;color:var(--dim);text-transform:uppercase;letter-spacing:.12em;font-weight:800}
+  .fin-hero .big{font-family:'Playfair Display',serif;font-size:2.3rem;line-height:1;margin:3px 0 5px}
+  .fin-hero .sub{font-size:.66rem;color:var(--dim)}
+  .fin-hero .sub b{color:#3a7d44;font-weight:700}
+  .section-title{font-size:.55rem;color:var(--dim);text-transform:uppercase;letter-spacing:.12em;
+    font-weight:800;margin:2px 2px 8px}
+  .bar-row{display:flex;align-items:center;gap:9px;margin-bottom:9px;font-size:.7rem}
+  .bar-row:last-child{margin-bottom:0}
+  .bar-row .name{flex:0 0 78px;font-weight:700;color:var(--ink);font-size:.7rem}
+  .bar-row .track{flex:1;height:8px;background:var(--paper);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+  .bar-row .fill{height:100%;background:var(--accent);border-radius:99px}
+  .bar-row .fill.b{background:#5B7BC4}
+  .bar-row .fill.c{background:#7BA37B}
+  .bar-row .val{flex:0 0 50px;text-align:right;font-weight:800;color:var(--ink);font-size:.7rem;font-variant-numeric:tabular-nums}
+
+  /* ── SITE TAB (animated scrolling mock) ── */
+  .url-bar{display:flex;align-items:center;gap:8px;padding:12px 16px 10px;background:#EFECE5;flex-shrink:0}
+  .url-bar .dots{display:flex;gap:5px}
+  .url-bar .dots i{width:9px;height:9px;border-radius:50%;background:#c8c2b6;display:block}
+  .url-bar .url{flex:1;background:#fff;border-radius:99px;padding:5px 12px;font-size:.6rem;
+    color:var(--dim);text-align:center;letter-spacing:.02em;font-weight:600}
+  .site-vp{flex:1;overflow:hidden;position:relative;background:#fff}
+  .site-inner{position:absolute;top:0;left:0;right:0;animation:siteScroll 24s ease-in-out infinite}
+  @keyframes siteScroll{
+    0%, 7% { transform:translateY(0) }
+    47%, 53% { transform:translateY(-62%) }
+    93%, 100% { transform:translateY(0) }
+  }
+  .s-hero{height:230px;background:linear-gradient(135deg,#D9C5A8 0%,#B88A5A 60%,#7B5A33 100%);
+    padding:24px 18px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+  .s-hero::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(circle at 80% 20%,rgba(255,255,255,.15),transparent 50%)}
+  .s-hero > *{position:relative}
+  .s-hero .eb{font-size:.52rem;letter-spacing:.22em;text-transform:uppercase;opacity:.92;font-weight:700}
+  .s-hero h1{font-family:'Playfair Display',serif;font-size:1.55rem;line-height:1.05;margin:7px 0 5px;font-weight:600}
+  .s-hero p{font-size:.66rem;opacity:.94;line-height:1.45;max-width:80%}
+  .s-hero .cta{margin-top:12px;display:inline-block;background:#fff;color:var(--ink);
+    font-size:.58rem;font-weight:800;padding:7px 14px;border-radius:99px;align-self:flex-start;letter-spacing:.06em;text-transform:uppercase}
+  .s-sec{padding:18px 18px;border-bottom:1px solid var(--line)}
+  .s-sec h2{font-family:'Playfair Display',serif;font-size:.95rem;margin-bottom:10px;font-weight:600}
+  .s-sec .lbl{font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:4px}
+  .s-srv{display:flex;justify-content:space-between;padding:7px 0;font-size:.7rem;border-bottom:1px solid var(--line)}
+  .s-srv:last-child{border-bottom:none}
+  .s-srv .nm{color:var(--ink);font-weight:600}
+  .s-srv .pr{color:var(--accent);font-weight:800}
+  .s-about{font-size:.7rem;line-height:1.55;color:#444}
+  .s-gallery{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}
+  .s-gallery div{aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--accent-soft)}
+  .s-gallery div img{width:100%;height:100%;object-fit:cover;display:block}
+  .s-foot{padding:22px 18px;background:var(--ink);color:#fff;text-align:center}
+  .s-foot .eb{font-size:.5rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .s-foot h3{font-family:'Playfair Display',serif;font-size:1.1rem;margin:8px 0 6px;font-weight:600}
+  .s-foot p{font-size:.66rem;opacity:.7;margin-bottom:12px;line-height:1.5}
+  .s-foot .btn-mini{background:var(--accent);color:#fff;font-size:.58rem;font-weight:800;
+    padding:9px 18px;border-radius:99px;display:inline-block;letter-spacing:.08em;text-transform:uppercase}
+
+  /* keep image-based panels backwards compatible (shouldn't trigger here) */
+  .shot img{display:block;width:min(430px,100%);height:auto;
+    border-radius:16px;border:1px solid var(--line);box-shadow:0 16px 40px rgba(27,27,27,.12)}
+  .shot .placeholder{aspect-ratio:16/10;display:flex;flex-direction:column;gap:.6rem;
+    align-items:center;justify-content:center;color:var(--dim);border:2px dashed var(--line);
+    margin:1rem;border-radius:12px;text-align:center;padding:1rem}
+
+    /* ── SISTEMA REAL · badges + dashboard ── */
+  .badge{display:inline-block;font-size:.52rem;font-weight:800;letter-spacing:.1em;
+    text-transform:uppercase;border-radius:6px;padding:2px 7px;flex-shrink:0;margin-top:2px}
+  .badge-done{background:var(--sys-soft);color:var(--sys-dark)}
+  .badge-conf{background:#e8f5f3;color:var(--sys)}
+  .badge-pend{background:#fef3e2;color:#b45309}
+  .badge-canc{background:#fde8e8;color:#b91c1c}
+
+  .dash-kpis{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .dash-kpi{background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px 10px}
+  .dash-kpi .dk-label{font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--dim);font-weight:800;margin-bottom:3px}
+  .dash-kpi .dk-icon{font-size:.8rem;margin-bottom:4px;display:block}
+  .dash-kpi .dk-val{font-size:.95rem;font-weight:800;color:var(--ink);line-height:1.1}
+  .dash-kpi .dk-val.teal{color:var(--sys)}
+  .dash-kpi .dk-sub{font-size:.55rem;color:var(--dim);margin-top:2px;line-height:1.3}
+
+  .sys-appt{display:flex;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);gap:8px}
+  .sys-appt:last-child{border-bottom:none}
+  .sys-appt .sa-info{flex:1;line-height:1.2}
+  .sys-appt .sa-client{font-size:.75rem;font-weight:700;color:var(--ink)}
+  .sys-appt .sa-service{font-size:.62rem;color:var(--dim);margin-top:1px}
+  .sys-appt .sa-right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+  .sys-appt .sa-time{font-size:.72rem;font-weight:800;color:var(--sys);font-variant-numeric:tabular-nums}
+
+  .dash-title{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;
+    font-weight:800;color:var(--dim);margin:8px 0 6px}
+
+  .sys-notif{background:var(--sys-soft);color:var(--sys);border-radius:20px;
+    padding:3px 9px;font-size:.58rem;font-weight:800;display:inline-flex;align-items:center;gap:4px}
+
+  .sidebar-nav{display:flex;gap:4px;padding:7px 0 4px;border-bottom:1px solid var(--line);overflow-x:auto;
+    scrollbar-width:none;flex-shrink:0}
+  .sidebar-nav::-webkit-scrollbar{display:none}
+  .snav-item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px;
+    border-radius:8px;flex-shrink:0;cursor:pointer}
+  .snav-item.on{background:var(--sys-soft)}
+  .snav-item .sni{font-size:.75rem}
+  .snav-item .snl{font-size:.5rem;font-weight:700;color:var(--dim);white-space:nowrap;letter-spacing:.03em}
+  .snav-item.on .snl{color:var(--sys)}
+
+  .app-header .notif-dot{width:8px;height:8px;border-radius:50%;background:#ef4444;
+    position:absolute;top:0;right:0;border:2px solid white}
+
+  /* ── Stats Neiva ── */
+  .neiva-stats{display:flex;gap:clamp(1rem,4vw,2.4rem);margin-top:1rem;flex-wrap:wrap}
+  .ns-stat{flex:1;min-width:120px}
+  .ns-num{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.4rem);font-weight:600;color:var(--accent);line-height:1;letter-spacing:-.01em}
+  .ns-lbl{font-size:.78rem;color:var(--dim);margin-top:.35rem;line-height:1.4;font-weight:500}
+
+  /* ── Botão flutuante WhatsApp ── */
+  .wa-float{
+    position:fixed;bottom:24px;right:24px;z-index:60;
+    background:#25d366;color:#fff;border-radius:99px;
+    padding:.9rem 1.3rem .9rem 1rem;
+    font-size:.88rem;font-weight:700;text-decoration:none;
+    display:flex;align-items:center;gap:.6rem;
+    box-shadow:0 10px 30px rgba(37,211,102,.45),0 4px 12px rgba(0,0,0,.15);
+    transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s;
+  }
+  .wa-float:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 36px rgba(37,211,102,.55)}
+  .wa-float svg{width:22px;height:22px;flex-shrink:0}
+  .wa-float-text{line-height:1.1}
+  .wa-float-text small{display:block;font-size:.62rem;font-weight:600;opacity:.9}
+  @media (max-width:768px){
+    .wa-float{bottom:calc(72px + env(safe-area-inset-bottom));right:14px;padding:.7rem 1rem}
+    .wa-float .wa-float-text{display:none}
+  }
+
+  /* ════ LEAD MODAL ════ */
+  body.modal-open{overflow:hidden}
+  .modal-overlay{
+    position:fixed;inset:0;z-index:100;
+    background:rgba(27,27,27,.65);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    display:none;align-items:center;justify-content:center;padding:1.2rem;
+    opacity:0;transition:opacity .3s cubic-bezier(.22,1,.36,1);
+  }
+  .modal-overlay.active{display:flex;opacity:1}
+  .modal{
+    background:var(--bg);border-radius:24px;max-width:480px;width:100%;
+    padding:clamp(1.8rem,4vw,2.6rem);position:relative;
+    box-shadow:0 30px 80px rgba(0,0,0,.35);
+    transform:scale(.95) translateY(12px);
+    transition:transform .35s cubic-bezier(.22,1,.36,1);
+    max-height:92vh;overflow-y:auto;
+  }
+  .modal-overlay.active .modal{transform:scale(1) translateY(0)}
+  .modal-close{
+    position:absolute;top:1rem;right:1rem;width:36px;height:36px;border-radius:50%;
+    background:transparent;border:1px solid var(--line);cursor:pointer;
+    font-size:1.3rem;color:var(--dim);line-height:1;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .25s,color .25s,border-color .25s;
+  }
+  .modal-close:hover{background:var(--accent-soft);color:var(--ink);border-color:var(--accent)}
+  .modal-eyebrow{
+    font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;
+    color:var(--accent);font-weight:700;margin-bottom:.8rem;
+  }
+  .modal-title{
+    font-family:'Playfair Display',serif;font-weight:600;
+    font-size:clamp(1.35rem,3vw,1.7rem);line-height:1.18;color:var(--ink);margin-bottom:.6rem;
+  }
+  .modal-title em{color:var(--accent);font-style:italic;font-weight:500}
+  .modal-sub{color:var(--dim);font-size:.92rem;line-height:1.6;margin-bottom:1.5rem}
+  .modal-form{display:flex;flex-direction:column;gap:.85rem}
+  .field{display:flex;flex-direction:column;gap:.32rem}
+  .field label{
+    font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
+    font-weight:700;color:var(--ink);
+  }
+  .field label .opt{font-weight:500;color:var(--dim);text-transform:none;letter-spacing:0;font-size:.7rem;margin-left:.3rem}
+  .field input{
+    font:inherit;font-size:.95rem;padding:.82rem 1rem;
+    border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);
+    transition:border-color .25s,box-shadow .25s;width:100%;
+  }
+  .field input::placeholder{color:#b8aea0}
+  .field input:focus{
+    outline:none;border-color:var(--accent);
+    box-shadow:0 0 0 3px rgba(184,138,90,.18);
+  }
+  .modal-submit{
+    margin-top:.5rem;width:100%;justify-content:center;
+    font-size:.95rem;padding:1rem 1.5rem;
+  }
+  .modal-submit:disabled{opacity:.6;cursor:not-allowed;transform:none!important}
+  .modal-submit .loader{
+    display:none;width:14px;height:14px;border:2px solid rgba(255,255,255,.35);
+    border-top-color:#fff;border-radius:50%;animation:m-spin .8s linear infinite;
+  }
+  .modal-submit.loading .loader{display:inline-block}
+  .modal-submit.loading .label{display:none}
+  @keyframes m-spin{to{transform:rotate(360deg)}}
+  .modal-fallback{text-align:center;margin-top:1.2rem;font-size:.82rem;color:var(--dim);line-height:1.5}
+  .modal-fallback a{color:var(--accent);font-weight:700;text-decoration:none}
+  .modal-fallback a:hover{text-decoration:underline}
+  .modal-error{
+    display:none;background:#FEF0EC;border:1px solid #F5C7BD;color:#A85C4A;
+    border-radius:10px;padding:.7rem 1rem;font-size:.85rem;line-height:1.5;margin-bottom:1rem;
+  }
+  .modal-error.show{display:block}
+  .modal-success{display:none;text-align:center;padding:1rem 0}
+  .modal-success.show{display:block}
+  .modal-success .check{
+    width:64px;height:64px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;font-size:1.8rem;font-weight:700;
+  }
+  .modal-success h3{font-family:'Playfair Display',serif;font-weight:600;font-size:1.4rem;margin-bottom:.6rem}
+  .modal-success p{color:var(--dim);line-height:1.6;font-size:.95rem;max-width:34ch;margin:0 auto}
+
+.panel-caption{color:var(--dim);font-size:.85rem;margin-top:1rem;line-height:1.6;max-width:60ch;text-align:center;margin-left:auto;margin-right:auto}
+
+/* ════════════════════════════════════════════════════════
+   MOBILE FIX BLOCK · só ativo abaixo de 768px
+   Não toca em estilos desktop. Usa !important onde necessário
+   para sobrepor inline styles do dashboard demo.
+   ════════════════════════════════════════════════════════ */
+@media (max-width:768px){
+  /* Prevenir scroll horizontal a qualquer custo */
+  html, body { overflow-x: hidden !important; max-width: 100vw; }
+  body { padding-bottom: 70px; } /* espaço para sticky-cta sem cobrir footer */
+
+  /* ── Hero ── */
+  .hero h1 { font-size: clamp(2rem, 8vw, 3.2rem); }
+  .hero-sub { font-size: .98rem; line-height: 1.55; }
+  .hero-support { font-size: .9rem; }
+  .hero-ctas {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: .7rem !important;
+  }
+  .hero-ctas .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* ── Proof strip empilhada e legível ── */
+  .proof-strip { display: block; }
+  .proof-strip .p {
+    padding: 1rem 0 !important;
+    margin: 0 !important;
+    border-left: none !important;
+    border-top: 1px solid var(--line);
+  }
+  .proof-strip .p:first-child { border-top: none; }
+
+  /* ── Section títulos ── */
+  h2.display { font-size: clamp(1.7rem, 6.5vw, 2.4rem); }
+  section { padding: 3.5rem 1.4rem; }
+
+  /* ── Pin section labels ── */
+  .pin-title { font-size: clamp(1.5rem, 5.5vw, 2.2rem) !important; margin-bottom: 1.4rem !important; }
+  .pin-stage { padding: 3.5rem 1.2rem !important; }
+
+  /* ── Cards do caos (Instagram, WhatsApp, papel, sheet) ── */
+  .real-card { max-width: 320px !important; width: 92% !important; }
+
+  /* ════ DASHBOARD DEMO (site-frame) ════
+     Reorganiza o layout interno para mobile:
+     - esconde sidebar
+     - main full width
+     - KPIs de 4 colunas → 2 colunas
+  */
+  .site-frame {
+    width: 100% !important;
+    max-width: 360px !important;
+    height: auto !important;
+    max-height: 76vh !important;
+    overflow: hidden !important;
+  }
+  /* Inner flex container: empilhar */
+  .site-frame > div:nth-of-type(2) {
+    flex-direction: column !important;
+    height: auto !important;
+  }
+  /* Esconder sidebar inteira (a primeira div do flex) */
+  .site-frame > div:nth-of-type(2) > div:first-child {
+    display: none !important;
+  }
+  /* Main com padding reduzido */
+  .site-frame > div:nth-of-type(2) > div:last-child {
+    padding: 14px !important;
+    width: 100% !important;
+  }
+  /* KPI grid: forçar 2 colunas */
+  .site-frame [style*="grid-template-columns:repeat(4,1fr)"] {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+  /* KPI cards mais compactos */
+  .site-frame .dash-kpi { padding: 11px !important; }
+  .site-frame .dash-kpi .dk-icon { font-size: .85rem !important; }
+  .site-frame .dash-kpi .dk-val { font-size: .92rem !important; }
+  .site-frame .dash-kpi .dk-val.teal { font-size: 1.05rem !important; }
+  /* Título "Dashboard" mais pequeno */
+  .site-frame > div:nth-of-type(2) > div:last-child > div:first-child > div:first-child {
+    font-size: 1.15rem !important;
+  }
+  /* Lista de marcações compactada */
+  .site-frame .sys-appt { padding: 9px 12px !important; }
+  .site-frame .sys-appt .sa-client { font-size: .76rem !important; }
+  .site-frame .sys-appt .sa-service { font-size: .64rem !important; }
+  .site-frame .sys-appt .sa-time { font-size: .76rem !important; }
+
+  /* ── iPhone mock (demo tabs) — escalar para caber ── */
+  .shot {
+    padding: 1.2rem !important;
+    min-height: auto !important;
+  }
+  .iphone {
+    transform: scale(0.92);
+    transform-origin: top center;
+    margin-bottom: -2.5rem;
+  }
+
+  /* ── Tabs demo: scroll horizontal quando necessário ── */
+  .tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: .5rem;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex-shrink: 0; }
+
+  /* ── Faixa de preço ── */
+  .price-band { padding: 2.8rem 1.4rem; }
+  .price-band h3 { font-size: clamp(1.35rem, 5vw, 1.8rem); }
+  .band-prices { gap: 1.8rem; }
+  .band-prices .b .val { font-size: clamp(2rem, 7vw, 2.8rem); }
+
+  /* ── Neiva stats ── */
+  .neiva-stats { gap: 1.2rem !important; }
+  .ns-num { font-size: 1.7rem !important; }
+  .ns-lbl { font-size: .72rem !important; }
+
+  /* ── Oferta ── */
+  .offer-card { padding: 1.8rem 1.4rem !important; }
+  .price-row { gap: 1.4rem !important; }
+  .offer .btn-primary { font-size: .92rem; }
+
+  /* ── Final CTA ── */
+  .final h2 { font-size: clamp(1.8rem, 6vw, 2.6rem); }
+
+  /* ── FAQ ── */
+  details summary { padding: 1.1rem 1.2rem; font-size: .92rem; }
+  details .a { padding: 0 1.2rem 1.2rem; font-size: .88rem; }
+
+  /* ── Modal mobile ── */
+  .modal-overlay { padding: 0.8rem; align-items: flex-start !important; padding-top: 2rem !important; }
+  .modal {
+    padding: 1.8rem 1.4rem !important;
+    border-radius: 18px !important;
+    max-height: calc(100vh - 4rem) !important;
+  }
+  .modal-title { font-size: 1.3rem !important; }
+  .modal-sub { font-size: .88rem !important; margin-bottom: 1.2rem !important; }
+  .field input { padding: .78rem .9rem; font-size: 16px; /* evita zoom iOS */ }
+
+  /* ── Garantir que wa-float fica acima do sticky-cta ── */
+  .wa-float {
+    bottom: calc(78px + env(safe-area-inset-bottom)) !important;
+  }
+}
+
+/* ── Telemóveis muito pequenos (iPhone SE, etc.) ── */
+@media (max-width:380px){
+  .hero h1 { font-size: 1.85rem; }
+  .iphone { transform: scale(0.84); margin-bottom: -4rem; }
+  .site-frame { max-width: 320px !important; }
+  .ns-num { font-size: 1.45rem !important; }
+  .urgency { font-size: .68rem; padding: .5rem .8rem; }
+  .band-prices .b .val { font-size: 1.8rem !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="urgency">Oferta de lançamento para os <b>primeiros 10 salões</b> · implementação personalizada</div>
+
+<!-- ════════ HERO ════════ -->
+<header class="hero">
+  <div class="eyebrow">Para salões, barbearias, nail designers e clínicas de estética</div>
+  <h1 class="display">
+    <span class="hit"><span>O seu salão perde clientes</span></span>
+    <span class="hit"><span><em>todos os dias</em> sem perceber.</span></span>
+  </h1>
+  <p class="hero-sub" data-hero-fade>
+    Mensagens perdidas no Instagram. Marcações esquecidas no caderno. Clientes que procuram no Google e não o encontram. Nós resolvemos tudo isto.
+  </p>
+  <p class="hero-support" data-hero-fade>
+    Um site profissional que aparece no Google + um sistema que organiza marcações, clientes e equipa. <b>Mais clientes. Menos caos. Sem mudar a forma como trabalha.</b>
+  </p>
+  <div class="hero-ctas" data-hero-fade>
+    <button type="button" class="btn btn-primary" data-lead>Receber Análise Gratuita</button>
+    <a class="btn btn-secondary" href="#prova">Ver exemplo real ↓</a>
+  </div>
+  <div class="proof-strip" data-hero-fade>
+    <div class="p"><b>Mais clientes</b><small>O cliente encontra-o no Google e marca sem ligar</small></div>
+    <div class="p"><b>Menos mensagens repetidas</b><small>"Quanto custa?" e "Tens vaga?" — o site responde por si</small></div>
+    <div class="p"><b>Equipa organizada</b><small>Cada profissional vê o seu dia no telemóvel</small></div>
+  </div>
+</header>
+
+<div class="marquee">
+  <div class="marquee-track" id="marqueeTrack">
+    <span><i>●</i>Salões</span><span><i>●</i>Barbearias</span><span><i>●</i>Nail designers</span><span><i>●</i>Clínicas de estética</span><span><i>●</i>Studios</span><span><i>●</i>Cabeleireiros</span><span><i>●</i>Salões</span><span><i>●</i>Barbearias</span><span><i>●</i>Nail designers</span><span><i>●</i>Clínicas de estética</span><span><i>●</i>Studios</span><span><i>●</i>Cabeleireiros</span>
+  </div>
+</div>
+
+<!-- ════════ TRANSFORMAÇÃO ════════ -->
+<section class="pin-section">
+  <div class="pin-stage" id="pinStage">
+    <div class="pin-inner">
+      <h2 class="display pin-title">
+        <span id="labelAntes">Hoje, o seu salão vive assim.</span>
+        <span class="t-depois" id="labelDepois"> Finalmente, tudo num único lugar.</span>
+      </h2>
+      <div class="stage-grid">
+
+        <!-- CARD 1 · Instagram DM -->
+        <div class="real-card ig r1" data-chaos="1">
+          <div class="ig-head">
+            <span class="ig-back">←</span>
+            <div class="ig-avatar"><i></i></div>
+            <div class="ig-head-info">
+              <b>ana_costura_nails</b>
+              <small>Ativo/a agora</small>
+            </div>
+            <div class="ig-notif">
+              <span>📩</span>
+              <span style="background:#fd1d1d;color:#fff;border-radius:8px;padding:1px 5px;font-size:.58rem;font-weight:800">3</span>
+            </div>
+          </div>
+          <div class="ig-body">
+            <div class="ig-ts">Hoje, 09:47</div>
+            <div class="bubble">Quanto custa a manicure em gel? 💅</div>
+            <div class="bubble">Tens vaga amanhã à tarde?</div>
+          </div>
+          <div class="ig-reply">
+            <div class="ig-reply-box">Responder a ana_costura_nails…</div>
+            <div class="ig-reply-icons"><span>❤️</span><span>📷</span></div>
+          </div>
+        </div>
+
+        <!-- CARD 2 · WhatsApp -->
+        <div class="real-card wa r2" data-chaos="2">
+          <div class="wa-head">
+            <span class="wa-back">←</span>
+            <div class="wa-avatar">SC</div>
+            <div class="wa-info">
+              <b>Sofia Cardoso</b>
+              <small>online agora</small>
+            </div>
+            <div class="wa-icons"><span>📹</span><span>📞</span></div>
+            <div class="wa-notif">312</div>
+          </div>
+          <div class="wa-body">
+            <div class="wa-bubble">
+              <p>Posso marcar sexta às 15h? 🙏</p>
+              <div class="wa-time">09:51 ✓✓</div>
+            </div>
+            <div class="wa-bubble">
+              <p>Alguém aí? 😅</p>
+              <div class="wa-time">09:58 ✓✓</div>
+            </div>
+          </div>
+          <div class="wa-footer">
+            <span style="font-size:1.1rem">😊</span>
+            <div class="wa-input">Mensagem…</div>
+            <div class="wa-send">🎙</div>
+          </div>
+        </div>
+
+        <!-- CARD 3 · Agenda de papel -->
+        <div class="real-card paper r3" data-chaos="3">
+          <div class="paper-spiral">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="paper-inner">
+            <h5>Agenda · Quinta-feira</h5>
+            <div class="hand">
+              <span style="color:var(--accent)">10h</span> Ana<br>
+              <span style="color:var(--accent)">11h</span> <span class="riscado">Rita</span><br>
+              <span style="color:var(--accent)">14h</span> Sofia <span class="q">(?)</span><br>
+              <span style="color:var(--accent)">16h</span> <span class="q">????</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 4 · Fechamento manual -->
+        <div class="real-card sheet r4" data-chaos="4">
+          <div class="sheet-head">
+            <span>Fechamento</span>
+            <b>Segunda-feira</b>
+          </div>
+          <div class="sheet-body">
+            <h5>Resumo do dia</h5>
+            <div class="hand">
+              <div class="row"><span>Ana</span><span>25€</span></div>
+              <div class="row"><span>Rita</span><span>35€</span></div>
+              <div class="row"><span>Joana</span><span>40€</span></div>
+              <div class="row total"><span>Total</span><span>100€</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESULTADO · dashboard real -->
+        <div class="site-frame" id="siteFrame">
+          <div class="browser-bar">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <div class="url">bellehairbeauty.pt/admin</div>
+          </div>
+          <!-- Layout dashboard: sidebar + main -->
+          <div style="display:flex;height:100%;min-height:0">
+            <!-- Sidebar -->
+            <div style="width:200px;background:#fff;border-right:1px solid var(--line);padding:18px 0;display:flex;flex-direction:column;flex-shrink:0">
+              <div style="padding:0 18px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between">
+                <div>
+                  <div style="font-family:'Playfair Display',serif;font-size:.95rem;font-weight:600;color:var(--ink);line-height:1.1">Belle Admin</div>
+                </div>
+                <span style="font-size:.85rem;position:relative">🔔<span style="position:absolute;top:-2px;right:-2px;width:6px;height:6px;border-radius:50%;background:#ef4444"></span></span>
+              </div>
+              <nav style="padding:12px 0;flex:1">
+                <div style="display:flex;align-items:center;gap:10px;padding:9px 18px;background:var(--sys-soft);border-left:3px solid var(--sys);margin-bottom:1px">
+                  <span style="font-size:.82rem">📊</span>
+                  <span style="font-size:.72rem;font-weight:700;color:var(--sys)">Dashboard</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;padding:9px 18px;margin-bottom:1px">
+                  <span style="font-size:.82rem;opacity:.6">📅</span>
+                  <span style="font-size:.72rem;font-weight:600;color:var(--dim)">Agenda</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;padding:9px 18px;margin-bottom:1px">
+                  <span style="font-size:.82rem;opacity:.6">👥</span>
+                  <span style="font-size:.72rem;font-weight:600;color:var(--dim)">Clientes</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;padding:9px 18px;margin-bottom:1px">
+                  <span style="font-size:.82rem;opacity:.6">✂️</span>
+                  <span style="font-size:.72rem;font-weight:600;color:var(--dim)">Profissionais</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;padding:9px 18px;margin-bottom:1px">
+                  <span style="font-size:.82rem;opacity:.6">🛎️</span>
+                  <span style="font-size:.72rem;font-weight:600;color:var(--dim)">Serviços</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;padding:9px 18px;margin-bottom:1px">
+                  <span style="font-size:.82rem;opacity:.6">📋</span>
+                  <span style="font-size:.72rem;font-weight:600;color:var(--dim)">Atribuir Serviços</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;padding:9px 18px;margin-bottom:1px">
+                  <span style="font-size:.82rem;opacity:.6">🕐</span>
+                  <span style="font-size:.72rem;font-weight:600;color:var(--dim)">Horários</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;padding:9px 18px;margin-bottom:1px">
+                  <span style="font-size:.82rem;opacity:.6">🚫</span>
+                  <span style="font-size:.72rem;font-weight:600;color:var(--dim)">Bloqueios</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;padding:9px 18px;margin-bottom:1px">
+                  <span style="font-size:.82rem;opacity:.6">📦</span>
+                  <span style="font-size:.72rem;font-weight:600;color:var(--dim)">Produtos</span>
+                </div>
+              </nav>
+              <div style="padding:14px 18px;border-top:1px solid var(--line)">
+                <div style="font-size:.66rem;color:var(--sys);font-weight:700;display:flex;align-items:center;gap:6px;margin-bottom:8px;cursor:pointer">↗ Ir para o site</div>
+                <div style="font-size:.66rem;color:#ef4444;font-weight:700;display:flex;align-items:center;gap:6px;cursor:pointer">→ Sair</div>
+              </div>
+            </div>
+            <!-- Main -->
+            <div style="flex:1;background:#F5F5F0;padding:22px;overflow:hidden;min-width:0">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+                <div style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:600;color:var(--ink)">Dashboard</div>
+                <div class="sys-notif" style="font-size:.7rem;padding:5px 12px">🔔 7 novos hoje</div>
+              </div>
+              <!-- KPI grid -->
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px">
+                <div class="dash-kpi" style="padding:14px">
+                  <span class="dk-icon" style="font-size:1rem">📅</span>
+                  <div class="dk-label" style="font-size:.56rem">Hoje</div>
+                  <div class="dk-val" style="font-size:1rem">6 agendamentos</div>
+                </div>
+                <div class="dash-kpi" style="padding:14px">
+                  <span class="dk-icon" style="font-size:1rem">👥</span>
+                  <div class="dk-label" style="font-size:.56rem">Clientes</div>
+                  <div class="dk-val teal" style="font-size:1.3rem">386</div>
+                </div>
+                <div class="dash-kpi" style="padding:14px">
+                  <span class="dk-icon" style="font-size:1rem">⭐</span>
+                  <div class="dk-label" style="font-size:.56rem">Mais procurado</div>
+                  <div class="dk-val" style="font-size:.72rem;line-height:1.25;margin-top:3px">Mechas californianas</div>
+                </div>
+                <div class="dash-kpi" style="padding:14px">
+                  <span class="dk-icon" style="font-size:1rem">💶</span>
+                  <div class="dk-label" style="font-size:.56rem">Fat. previsto</div>
+                  <div class="dk-val teal" style="font-size:1.3rem">185€</div>
+                </div>
+              </div>
+              <!-- Appointment list -->
+              <div style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;color:var(--ink);margin-bottom:10px">Agendamentos de Hoje</div>
+              <div style="background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden">
+                <div class="sys-appt" style="padding:11px 16px">
+                  <div class="sa-info"><div class="sa-client" style="font-size:.82rem">Maria Costa</div><div class="sa-service" style="font-size:.68rem">Corte + Brushing</div></div>
+                  <div class="sa-right"><span class="sa-time" style="font-size:.82rem">10:00</span><span class="badge badge-done">Concluído</span></div>
+                </div>
+                <div class="sys-appt" style="padding:11px 16px">
+                  <div class="sa-info"><div class="sa-client" style="font-size:.82rem">Sofia Pinto</div><div class="sa-service" style="font-size:.68rem">Coloração + Brushing</div></div>
+                  <div class="sa-right"><span class="sa-time" style="font-size:.82rem">11:30</span><span class="badge badge-done">Concluído</span></div>
+                </div>
+                <div class="sys-appt" style="padding:11px 16px">
+                  <div class="sa-info"><div class="sa-client" style="font-size:.82rem">Joana Silva</div><div class="sa-service" style="font-size:.68rem">Mechas californianas</div></div>
+                  <div class="sa-right"><span class="sa-time" style="font-size:.82rem">14:00</span><span class="badge badge-conf">Confirmado</span></div>
+                </div>
+                <div class="sys-appt" style="padding:11px 16px">
+                  <div class="sa-info"><div class="sa-client" style="font-size:.82rem">Ana Pereira</div><div class="sa-service" style="font-size:.68rem">Manicure gel</div></div>
+                  <div class="sa-right"><span class="sa-time" style="font-size:.82rem">16:00</span><span class="badge badge-conf">Confirmado</span></div>
+                </div>
+                <div class="sys-appt" style="padding:11px 16px">
+                  <div class="sa-info"><div class="sa-client" style="font-size:.82rem">Inês Rodrigues</div><div class="sa-service" style="font-size:.68rem">Pedicure verniz gel</div></div>
+                  <div class="sa-right"><span class="sa-time" style="font-size:.82rem">17:30</span><span class="badge badge-pend">Pendente</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ FAIXA DE PREÇO ════════ -->
+<div class="price-band">
+  <div class="sec-eyebrow" data-reveal>Site Profissional para Salões</div>
+  <h3 data-reveal>Mais clientes. Menos caos. <em>Por menos de 30€/mês.</em></h3>
+  <div class="band-prices" data-reveal>
+    <div class="b"><div class="val">299€</div><div class="lbl">Implementação completa</div></div>
+    <div class="b"><div class="val">29,90€<span>/mês</span></div><div class="lbl">Manutenção, alojamento e suporte</div></div>
+  </div>
+</div>
+
+<!-- ════════ DEMONSTRAÇÃO INTERATIVA ════════ -->
+<section id="demo">
+  <div class="sec-eyebrow" data-reveal>Demonstração</div>
+  <h2 class="display" data-reveal>Veja exatamente <em>como funciona.</em></h2>
+  <p class="sec-sub" data-reveal>Explore uma demonstração baseada num salão real.</p>
+
+  <div class="tabs" data-reveal>
+    <button class="tab active" data-tab="site">Site</button>
+    <button class="tab" data-tab="agenda">Dashboard</button>
+    <button class="tab" data-tab="staff">Staff</button>
+    <button class="tab" data-tab="historico">Clientes</button>
+    <button class="tab" data-tab="financeiro">Financeiro</button>
+  </div>
+
+  <!--
+    SCREENSHOTS REAIS:
+    Substituir cada .placeholder por <img src="caminho/screenshot.png" alt="...">
+    Capturas sugeridas: neivasouzabeauty.pt (site) e neivasouzabeauty.pt/staff (agenda, staff, financeiro)
+  -->
+    <div class="panel active" data-panel="site" data-reveal>
+    <div class="shot">
+      <div class="iphone">
+        <div class="iphone-screen">
+          <div class="status-bar">
+            <span>9:41</span>
+            <span class="sb-right">
+              <svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="6" width="3" height="6" rx="1"/><rect x="5" y="3" width="3" height="9" rx="1"/><rect x="10" y="0" width="3" height="12" rx="1"/></svg>
+              <span style="margin-left:4px">100%</span>
+            </span>
+          </div>
+          <div class="url-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="url">bellehairbeauty.pt</span>
+          </div>
+          <div class="site-vp">
+            <div class="site-inner">
+              <section class="s-hero">
+                <span class="eb">Belle Hair &amp; Beauty</span>
+                <h1>O seu cuidado começa aqui.</h1>
+                <p>Cabelo, estética e bem-estar em Cascais. Equipa profissional, atendimento à medida.</p>
+                <span class="cta">Marcar online →</span>
+              </section>
+              <section class="s-sec">
+                <div class="lbl">Serviços</div>
+                <h2>Cuidados de cabelo</h2>
+                <div class="s-srv"><span class="nm">Corte feminino</span><span class="pr">25€</span></div>
+                <div class="s-srv"><span class="nm">Corte + Brushing</span><span class="pr">45€</span></div>
+                <div class="s-srv"><span class="nm">Coloração</span><span class="pr">75€</span></div>
+                <div class="s-srv"><span class="nm">Mechas californianas</span><span class="pr">95€</span></div>
+              </section>
+              <section class="s-sec">
+                <div class="lbl">Sobre nós</div>
+                <h2>A casa da Valentina, Marta e Inês</h2>
+                <p class="s-about">No coração de Cascais há mais de 8 anos. Uma equipa pequena, dedicada, que conhece cada cliente pelo nome e pelo ritual.</p>
+              </section>
+              <section class="s-sec">
+                <div class="lbl">Galeria</div>
+                <h2>O nosso trabalho</h2>
+                <div class="s-gallery">
+                  <div><img src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400&q=80" onerror="this.onerror=null;this.src='gallery/g1-unhas-gel.jpg'" alt="Salão de beleza premium" loading="lazy"></div>
+                  <div><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400&q=80" onerror="this.onerror=null;this.src='gallery/g2-cabelo.jpg'" alt="Manicure em gel profissional" loading="lazy"></div>
+                  <div><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400&q=80" onerror="this.onerror=null;this.src='gallery/g3-coloracao.jpg'" alt="Cabeleireira a trabalhar" loading="lazy"></div>
+                  <div><img src="https://images.unsplash.com/photo-1522337360429-a1fc2a4d6b6a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400&q=80" onerror="this.onerror=null;this.src='gallery/g4-nail-art.jpg'" alt="Coloração de cabelo" loading="lazy"></div>
+                  <div><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400&q=80" onerror="this.onerror=null;this.src='gallery/g5-pestanas.jpg'" alt="Cliente satisfeita no salão" loading="lazy"></div>
+                  <div><img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400&q=80" onerror="this.onerror=null;this.src='gallery/g6-manicure.jpg'" alt="Receção elegante do salão" loading="lazy"></div>
+                </div>
+              </section>
+              <section class="s-foot">
+                <span class="eb">Pronta para reservar?</span>
+                <h3>O seu próximo cuidado, em 2 toques.</h3>
+                <p>Sem chamadas. Sem esperas. Escolhe a hora que te der jeito.</p>
+                <span class="btn-mini">Marcar agora</span>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="panel-caption">O site do salão fictício <em>Belle Hair &amp; Beauty</em>, com domínio próprio, serviços, marcação online e identidade da marca. Animação de scroll para mostrar a página inteira.</p>
+  </div>
+  <div class="panel" data-panel="agenda">
+    <div class="shot">
+      <div class="iphone">
+        <div class="iphone-screen">
+          <div class="status-bar">
+            <span>9:41</span>
+            <span class="sb-right">
+              <svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="6" width="3" height="6" rx="1"/><rect x="5" y="3" width="3" height="9" rx="1"/><rect x="10" y="0" width="3" height="12" rx="1"/></svg>
+              <span style="margin-left:4px">100%</span>
+            </span>
+          </div>
+          <div class="app-content">
+            <!-- Nav lateral adaptada a mobile -->
+            <div class="sidebar-nav">
+              <div class="snav-item on"><span class="sni">📊</span><span class="snl">Dashboard</span></div>
+              <div class="snav-item"><span class="sni">📅</span><span class="snl">Agenda</span></div>
+              <div class="snav-item"><span class="sni">👥</span><span class="snl">Clientes</span></div>
+              <div class="snav-item"><span class="sni">✂️</span><span class="snl">Serviços</span></div>
+              <div class="snav-item"><span class="sni">💶</span><span class="snl">Financeiro</span></div>
+            </div>
+            <div class="app-header" style="margin-top:4px">
+              <div class="brand">Dashboard<small>Belle Hair &amp; Beauty</small></div>
+              <span class="sys-notif">🔔 7 novos</span>
+            </div>
+            <!-- KPIs idênticos ao sistema real -->
+            <div class="dash-kpis">
+              <div class="dash-kpi">
+                <span class="dk-icon">📅</span>
+                <div class="dk-label">Hoje</div>
+                <div class="dk-val">6 agend.</div>
+              </div>
+              <div class="dash-kpi">
+                <span class="dk-icon">👥</span>
+                <div class="dk-label">Clientes</div>
+                <div class="dk-val teal">386</div>
+              </div>
+              <div class="dash-kpi">
+                <span class="dk-icon">⭐</span>
+                <div class="dk-label">Mais procurado</div>
+                <div class="dk-val" style="font-size:.72rem">Mechas californianas</div>
+              </div>
+              <div class="dash-kpi">
+                <span class="dk-icon">💶</span>
+                <div class="dk-label">Fat. previsto</div>
+                <div class="dk-val teal">185€</div>
+              </div>
+            </div>
+            <!-- Lista de agendamentos estilo real -->
+            <div class="dash-title">Agendamentos de Hoje</div>
+            <div class="appt-list">
+              <div class="sys-appt">
+                <div class="sa-info">
+                  <div class="sa-client">Maria Costa</div>
+                  <div class="sa-service">Corte + Brushing</div>
+                </div>
+                <div class="sa-right">
+                  <span class="sa-time">10:00</span>
+                  <span class="badge badge-done">Concluído</span>
+                </div>
+              </div>
+              <div class="sys-appt">
+                <div class="sa-info">
+                  <div class="sa-client">Sofia Pinto</div>
+                  <div class="sa-service">Coloração + Brushing</div>
+                </div>
+                <div class="sa-right">
+                  <span class="sa-time">11:30</span>
+                  <span class="badge badge-done">Concluído</span>
+                </div>
+              </div>
+              <div class="sys-appt">
+                <div class="sa-info">
+                  <div class="sa-client">Joana Silva</div>
+                  <div class="sa-service">Mechas californianas</div>
+                </div>
+                <div class="sa-right">
+                  <span class="sa-time">14:00</span>
+                  <span class="badge badge-conf">Confirmado</span>
+                </div>
+              </div>
+              <div class="sys-appt">
+                <div class="sa-info">
+                  <div class="sa-client">Ana Pereira</div>
+                  <div class="sa-service">Manicure gel</div>
+                </div>
+                <div class="sa-right">
+                  <span class="sa-time">16:00</span>
+                  <span class="badge badge-conf">Confirmado</span>
+                </div>
+              </div>
+              <div class="sys-appt">
+                <div class="sa-info">
+                  <div class="sa-client">Maria Costa</div>
+                  <div class="sa-service">Retoque de cor</div>
+                </div>
+                <div class="sa-right">
+                  <span class="sa-time">17:30</span>
+                  <span class="badge badge-pend">Pendente</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="panel-caption">O dashboard real do Belle Hair &amp; Beauty — agendamentos do dia, KPIs e estados de cada marcação (concluído, confirmado, pendente).</p>
+  </div>
+  <div class="panel" data-panel="staff">
+    <div class="shot">
+      <div class="iphone">
+        <div class="iphone-screen">
+          <div class="status-bar">
+            <span>9:41</span>
+            <span class="sb-right">
+              <svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="6" width="3" height="6" rx="1"/><rect x="5" y="3" width="3" height="9" rx="1"/><rect x="10" y="0" width="3" height="12" rx="1"/></svg>
+              <span style="margin-left:4px">100%</span>
+            </span>
+          </div>
+          <div class="app-content">
+            <div class="sidebar-nav">
+              <div class="snav-item"><span class="sni">📊</span><span class="snl">Dashboard</span></div>
+              <div class="snav-item on"><span class="sni">👤</span><span class="snl">Staff</span></div>
+              <div class="snav-item"><span class="sni">📅</span><span class="snl">Agenda</span></div>
+              <div class="snav-item"><span class="sni">👥</span><span class="snl">Clientes</span></div>
+              <div class="snav-item"><span class="sni">🔧</span><span class="snl">Serviços</span></div>
+            </div>
+            <div class="app-header" style="margin-top:4px">
+              <div class="brand">Área Profissional<small>Belle Hair &amp; Beauty</small></div>
+              <div class="avatar" style="background:var(--sys)">VD</div>
+            </div>
+            <div class="greet">Olá, <em>Valentina</em>.<small>Quinta-feira, 12 de Junho · 3 marcações hoje</small></div>
+            <!-- Dark KPI card igual ao real -->
+            <div class="app-card dark hero-card">
+              <div class="label">Faturação prevista hoje</div>
+              <div class="num">185€</div>
+              <div class="sub">3 clientes confirmados · 1 pendente</div>
+            </div>
+            <!-- Próxima marcação estilo real -->
+            <div class="dash-title">Próxima marcação</div>
+            <div class="appt-list" style="border-radius:12px">
+              <div class="sys-appt">
+                <div class="sa-info">
+                  <div class="sa-client">Sofia Pinto</div>
+                  <div class="sa-service">Coloração + Brushing · 110€</div>
+                </div>
+                <div class="sa-right">
+                  <span class="sa-time">11:30</span>
+                  <span class="badge badge-conf">Confirmado</span>
+                </div>
+              </div>
+            </div>
+            <div class="actions">
+              <div class="act primary" style="background:var(--sys);border-color:var(--sys)">Ver agenda</div>
+              <div class="act">Histórico</div>
+              <div class="act">Bloquear hora</div>
+            </div>
+            <div class="kpi-row">
+              <div class="kpi"><b style="color:var(--sys)">54</b><small>Mês</small></div>
+              <div class="kpi"><b style="color:var(--sys)">1.068€</b><small>Faturação</small></div>
+              <div class="kpi"><b style="color:var(--sys)">4,9★</b><small>Avaliação</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="panel-caption">A vista pessoal da Valentina: marcações do dia, faturação prevista e acesso rápido ao histórico de clientes — tudo no telemóvel.</p>
+  </div>
+  <div class="panel" data-panel="historico">
+    <div class="shot">
+      <div class="iphone">
+        <div class="iphone-screen">
+          <div class="status-bar">
+            <span>9:41</span>
+            <span class="sb-right">
+              <svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="6" width="3" height="6" rx="1"/><rect x="5" y="3" width="3" height="9" rx="1"/><rect x="10" y="0" width="3" height="12" rx="1"/></svg>
+              <span style="margin-left:4px">100%</span>
+            </span>
+          </div>
+          <div class="app-content">
+            <div class="app-header">
+              <div class="brand">Histórico<small>Cliente</small></div>
+              <div class="avatar">VD</div>
+            </div>
+            <div class="client-head">
+              <div class="av">MC</div>
+              <div class="info">
+                <h3>Maria Costa</h3>
+                <small>Cliente desde Jan 2025 · 7 visitas</small>
+              </div>
+            </div>
+            <div class="kpi-row">
+              <div class="kpi"><b>312€</b><small>Total gasto</small></div>
+              <div class="kpi"><b>44,50€</b><small>Média</small></div>
+              <div class="kpi"><b>21d</b><small>Frequência</small></div>
+            </div>
+            <div class="section-title">Últimas visitas</div>
+            <div class="visit-list">
+              <div class="visit">
+                <div class="left">
+                  <div class="date">12 Jun 2026</div>
+                  <div class="service">Corte + Brushing</div>
+                </div>
+                <div class="right">
+                  <div class="price">45€</div>
+                  <div class="pro">Valentina</div>
+                </div>
+              </div>
+              <div class="visit">
+                <div class="left">
+                  <div class="date">22 Mai 2026</div>
+                  <div class="service">Coloração</div>
+                </div>
+                <div class="right">
+                  <div class="price">75€</div>
+                  <div class="pro">Valentina</div>
+                </div>
+              </div>
+              <div class="visit">
+                <div class="left">
+                  <div class="date">28 Abr 2026</div>
+                  <div class="service">Corte + Brushing</div>
+                </div>
+                <div class="right">
+                  <div class="price">45€</div>
+                  <div class="pro">Valentina</div>
+                </div>
+              </div>
+              <div class="visit">
+                <div class="left">
+                  <div class="date">03 Abr 2026</div>
+                  <div class="service">Mechas californianas</div>
+                </div>
+                <div class="right">
+                  <div class="price">95€</div>
+                  <div class="pro">Marta</div>
+                </div>
+              </div>
+            </div>
+            <div class="next-hint">Sugerir marcação · próxima visita em ~3 semanas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="panel-caption">O histórico da Maria Costa: visitas, valores, frequência — e a sugestão automática para a próxima marcação. O caderno nunca guardou isto.</p>
+  </div>
+  <div class="panel" data-panel="financeiro">
+    <div class="shot">
+      <div class="iphone">
+        <div class="iphone-screen">
+          <div class="status-bar">
+            <span>9:41</span>
+            <span class="sb-right">
+              <svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="6" width="3" height="6" rx="1"/><rect x="5" y="3" width="3" height="9" rx="1"/><rect x="10" y="0" width="3" height="12" rx="1"/></svg>
+              <span style="margin-left:4px">100%</span>
+            </span>
+          </div>
+          <div class="app-content">
+            <div class="app-header">
+              <div class="brand">Financeiro<small>Junho 2026</small></div>
+              <div class="avatar">VD</div>
+            </div>
+            <div class="fin-hero">
+              <div class="label">Faturação do mês</div>
+              <div class="big">1.068€</div>
+              <div class="sub">54 atendimentos · <b>↑ 12% vs Maio</b></div>
+            </div>
+            <div>
+              <div class="section-title">Por profissional</div>
+              <div class="bar-row"><span class="name">Valentina</span><span class="track"><span class="fill" style="width:57%"></span></span><span class="val">612€</span></div>
+              <div class="bar-row"><span class="name">Marta</span><span class="track"><span class="fill b" style="width:28%"></span></span><span class="val">298€</span></div>
+              <div class="bar-row"><span class="name">Inês</span><span class="track"><span class="fill c" style="width:15%"></span></span><span class="val">158€</span></div>
+            </div>
+            <div>
+              <div class="section-title">Por método de pagamento</div>
+              <div class="bar-row"><span class="name">MB Way</span><span class="track"><span class="fill" style="width:51%"></span></span><span class="val">540€</span></div>
+              <div class="bar-row"><span class="name">Multibanco</span><span class="track"><span class="fill b" style="width:36%"></span></span><span class="val">388€</span></div>
+              <div class="bar-row"><span class="name">Dinheiro</span><span class="track"><span class="fill c" style="width:13%"></span></span><span class="val">140€</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="panel-caption">Faturação de Junho do Belle Hair &amp; Beauty: 1.068€ em 54 atendimentos, repartidos por profissional e método de pagamento.</p>
+  </div>
+  </section>
+
+<!-- ════════ PROVA SOCIAL ════════ -->
+<section class="social" id="prova">
+  <div class="sec-eyebrow" data-reveal>Quem já usa</div>
+  <h2 class="display" data-reveal>Veja um salão a faturar <em>com a nossa solução.</em></h2>
+  <p class="sec-sub" data-reveal>O Neiva Souza Beauty utiliza o sistema há vários meses. Os números abaixo são reais.</p>
+
+  <div class="social-card" data-reveal>
+    <h3>Neiva Souza Beauty <span style="font-size:.7rem;color:var(--dim);font-weight:500;font-family:'Manrope',sans-serif">· Cascais</span></h3>
+    <div class="neiva-stats">
+      <div class="ns-stat">
+        <div class="ns-num">+127</div>
+        <div class="ns-lbl">clientes registados</div>
+      </div>
+      <div class="ns-stat">
+        <div class="ns-num">+38</div>
+        <div class="ns-lbl">marcações online</div>
+      </div>
+      <div class="ns-stat">
+        <div class="ns-num">−70%</div>
+        <div class="ns-lbl">mensagens repetidas</div>
+      </div>
+    </div>
+    <div class="status" style="margin-top:1.4rem">
+      <span>Site online</span>
+      <span>Sistema ativo</span>
+    </div>
+    <div class="btns">
+      <a class="btn btn-primary" href="https://neivasouzabeauty.pt" target="_blank" rel="noopener">Ver site real ↗</a>
+      <a class="btn btn-secondary" href="#demo">Ver demonstração</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ OFERTA ════════ -->
+<section class="offer" id="oferta">
+  <div class="sec-eyebrow" data-reveal>A oferta</div>
+  <h2 class="display" data-reveal>Tudo o que precisa para <em>vender mais.</em></h2>
+  <div class="offer-card" data-reveal>
+    <span class="offer-tag">Implementação completa</span>
+    <div class="product">Site Profissional para Salões</div>
+    <div class="price-row">
+      <div class="price-block">
+        <div class="val">299€</div>
+        <div class="lbl">Implementação completa</div>
+      </div>
+      <div class="price-block">
+        <div class="val">29,90€<span>/mês</span></div>
+        <div class="lbl">Manutenção, alojamento e suporte</div>
+      </div>
+    </div>
+    <div class="bonus-label">Inclui gratuitamente</div>
+    <ul class="stack">
+      <li>Sistema de marcações</li>
+      <li>Gestão de clientes</li>
+      <li>Histórico de atendimentos</li>
+      <li>Área Staff</li>
+      <li>Relatórios</li>
+      <li>Formação inicial</li>
+      <li>Suporte de arranque</li>
+    </ul>
+    <button type="button" class="btn btn-primary" data-lead>Receber Análise Gratuita</button>
+    <span class="micro">Recebe diagnóstico personalizado em 48h · sem compromisso · ou fala já no WhatsApp <a href="https://wa.me/351932021790" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;text-decoration:none">+351 932 021 790</a></span>
+  </div>
+</section>
+
+
+<!-- ════════ FAQ ════════ -->
+<section id="faq">
+  <div class="sec-eyebrow" data-reveal>Perguntas frequentes</div>
+  <h2 class="display" data-reveal>Tudo claro, <em>desde o início.</em></h2>
+  <div class="faq-list" data-reveal>
+
+    <details>
+      <summary>O que está incluído nos 299€ de implementação?</summary>
+      <div class="a">Tudo o que é necessário para o seu salão ficar online e organizado: o site profissional personalizado com a sua marca, a configuração do sistema de marcações e gestão, a área da equipa, a formação inicial e o suporte de arranque. É um valor único — paga uma vez.</div>
+    </details>
+
+    <details>
+      <summary>O que cobre a mensalidade de 29,90€?</summary>
+      <div class="a">O alojamento do site e do sistema, as atualizações, a manutenção técnica e o suporte direto por WhatsApp. É o que mantém tudo a funcionar todos os dias, sem que tenha de se preocupar com a parte técnica.</div>
+    </details>
+
+    <details>
+      <summary>O domínio (o endereço do site) está incluído?</summary>
+      <div class="a">O domínio é registado <b>em nome do seu salão</b> — é seu, não nosso — e tem um custo anual pago ao registador de domínios. <b>Importante saber:</b> o primeiro ano costuma ter um preço promocional baixo, e a renovação anual é feita ao preço normal de tabela do registador (na ordem das dezenas de euros por ano, conforme a extensão escolhida). Nós tratamos de toda a parte técnica e avisamos antes de cada renovação. As condições exatas ficam por escrito antes de começarmos — sem surpresas.</div>
+    </details>
+
+    <details>
+      <summary>Existe fidelização? Posso cancelar quando quiser?</summary>
+      <div class="a">Não há fidelização. Pode cancelar a mensalidade com um simples aviso prévio de 30 dias. Os dados dos seus clientes são seus e são-lhe entregues em formato legível antes do encerramento.</div>
+    </details>
+
+    <details>
+      <summary>Quanto tempo demora até estar online?</summary>
+      <div class="a">Para os primeiros 10 salões da oferta de lançamento, a implementação é personalizada e acompanhada de perto — normalmente o site e o sistema ficam a funcionar em poucos dias após recebermos os conteúdos do salão (serviços, preços, fotografias).</div>
+    </details>
+
+    <details>
+      <summary>Preciso de instalar alguma aplicação?</summary>
+      <div class="a">Não. Tudo funciona diretamente no navegador — basta abrir o link no telemóvel ou no computador. A equipa usa no próprio telemóvel, todos os dias.</div>
+    </details>
+
+    <details>
+      <summary>Os dados dos meus clientes são meus?</summary>
+      <div class="a">Sim, sempre. O histórico de clientes, marcações e faturação pertence ao seu salão. Tratamos os dados de acordo com o RGPD e, se um dia sair, leva tudo consigo.</div>
+    </details>
+
+    <details>
+      <summary>Funciona para barbearias, nail designers e estética?</summary>
+      <div class="a">Sim. O sistema foi desenhado para qualquer negócio de beleza com marcações: salões, barbearias, nail designers, clínicas de estética, studios e profissionais independentes.</div>
+    </details>
+
+    <details>
+      <summary>O site é adaptado à minha marca?</summary>
+      <div class="a">Completamente. Cores, logótipo, fotografias e identidade do seu salão — o objetivo é que pareça <b>seu</b>, não um modelo igual aos outros.</div>
+    </details>
+
+  </div>
+</section>
+
+<!-- ════════ CTA FINAL ════════ -->
+<section class="final">
+  <div class="sec-eyebrow" data-reveal>O próximo passo</div>
+  <h2 class="display" data-reveal>Pare de perder clientes <em>esta semana.</em></h2>
+  <p data-reveal>Em poucos dias o seu salão tem site profissional, é encontrado no Google, recebe marcações online e organiza a equipa. Sem fidelização. Sem complicação. Falamos no WhatsApp.</p>
+  <a class="btn btn-primary" data-reveal href="#" data-lead>Receber Análise Gratuita</a>
+  <p style="margin-top:1.2rem;font-size:.8rem;color:var(--dim)" data-reveal>📱 +351 932 021 790 · resposta direta, sem formulários</p>
+</section>
+
+<footer>Site Profissional para Salões · Por BeautyOS · Feito em Portugal · Contacto: +351 932 021 790</footer>
+
+<div class="sticky-cta" id="stickyCta">
+  <div class="s-price"><b>299€ + 29,90€/mês</b>Site + sistema · sem fidelização</div>
+  <a class="btn btn-primary" href="#" data-lead>Receber Análise</a>
+</div>
+
+<!-- ════════ LEAD MODAL ════════ -->
+<div class="modal-overlay" id="leadModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button type="button" class="modal-close" id="modalClose" aria-label="Fechar">×</button>
+
+    <div class="modal-form-state" id="modalFormState">
+      <div class="modal-eyebrow">Análise gratuita</div>
+      <h2 class="modal-title" id="modalTitle">Vamos analisar o seu <em>salão</em> em 48h.</h2>
+      <p class="modal-sub">Recebe um diagnóstico personalizado por WhatsApp: o que está a perder, o que pode ganhar e como.</p>
+
+      <div class="modal-error" id="modalError"></div>
+
+      <form class="modal-form" id="leadForm" novalidate>
+        <div class="field">
+          <label for="lf-nome">Nome</label>
+          <input type="text" id="lf-nome" name="nome" required placeholder="Ana Silva" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="lf-whatsapp">WhatsApp</label>
+          <input type="tel" id="lf-whatsapp" name="whatsapp" required placeholder="+351 9XX XXX XXX" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="lf-email">Email</label>
+          <input type="email" id="lf-email" name="email" required placeholder="ana@oseusalao.pt" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="lf-instagram">Instagram <span class="opt">(opcional)</span></label>
+          <input type="text" id="lf-instagram" name="instagram" placeholder="@oseu_salao">
+        </div>
+        <div class="field">
+          <label for="lf-salao">Nome do salão</label>
+          <input type="text" id="lf-salao" name="salao" required placeholder="Belle Hair &amp; Beauty">
+        </div>
+        <input type="hidden" name="origem" value="beautyos.pt">
+        <button type="submit" class="btn btn-primary modal-submit" id="modalSubmit">
+          <span class="label">Receber análise gratuita</span>
+          <span class="loader" aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <div class="modal-fallback">
+        Prefere falar agora? <a href="https://wa.me/351932021790" target="_blank" rel="noopener">WhatsApp +351 932 021 790</a>
+      </div>
+    </div>
+
+    <div class="modal-success" id="modalSuccess">
+      <div class="check">✓</div>
+      <h3>Recebemos o seu pedido.</h3>
+      <p>Vamos analisar o seu salão e entrar em contacto.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Botão flutuante WhatsApp -->
+<a class="wa-float" href="https://wa.me/351932021790?text=Ol%C3%A1%2C%20quero%20o%20meu%20site%20profissional%20para%20o%20meu%20sal%C3%A3o." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span class="wa-float-text">Falar agora<small>Resposta em minutos</small></span>
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.1.14/lenis.min.js"></script>
+<script>
+(function(){
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Lenis só em dispositivos sem touch
+  const isTouch = window.matchMedia('(pointer: coarse)').matches;
+  if (!isTouch && !reduced && typeof Lenis !== 'undefined') {
+    const lenis = new Lenis({ smoothWheel: true, lerp: 0.09 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  // TABS da demonstração (funciona sempre, mesmo com reduced motion)
+  document.querySelectorAll('.tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      const panel = document.querySelector('[data-panel="' + tab.dataset.tab + '"]');
+      panel.classList.add('active');
+      if (!reduced) {
+        gsap.fromTo(panel, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' });
+      }
+      ScrollTrigger.refresh();
+    });
+  });
+
+  if (reduced) return;
+  const isMobile = window.matchMedia('(max-width:768px)').matches;
+
+  // HERO suave
+  gsap.set('.hit span', { yPercent: 110 });
+  gsap.set('[data-hero-fade]', { opacity: 0, y: 24 });
+  gsap.timeline({ defaults: { ease: 'expo.out' } })
+    .to('.hit span', { yPercent: 0, duration: 1.1, stagger: 0.14 }, 0.15)
+    .to('[data-hero-fade]', { opacity: 1, y: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out' }, '-=0.6');
+
+  gsap.to('#marqueeTrack', { xPercent: -50, duration: 30, ease: 'none', repeat: -1 });
+
+  // REVEALS por secção
+  document.querySelectorAll('section, .price-band').forEach((sec) => {
+    const items = sec.querySelectorAll('[data-reveal]');
+    if (!items.length) return;
+    gsap.set(items, { opacity: 0, y: 36 });
+    gsap.to(items, {
+      opacity: 1, y: 0,
+      duration: isMobile ? 0.6 : 0.8,
+      ease: 'power3.out', stagger: 0.16,
+      scrollTrigger: { trigger: sec, start: 'top 80%', toggleActions: 'play none none none' }
+    });
+  });
+
+  // ── TRANSFORMAÇÃO: entrada sequencial → convergência → site ──
+  if (!isMobile) {
+    const cards = gsap.utils.toArray('.real-card');
+    const fromDir = [
+      { x: -120, y: -60 }, { x: 130, y: -70 },
+      { x: -130, y: 80 },  { x: 120, y: 90 }
+    ];
+    gsap.set(cards, (i) => {});
+    cards.forEach((c, i) => gsap.set(c, { opacity: 0, x: fromDir[i].x, y: fromDir[i].y }));
+
+    const tl = gsap.timeline({
+      scrollTrigger: { trigger: '#pinStage', start: 'top top', end: '+=250%', pin: true, scrub: 1 }
+    });
+
+    // Fase 1 · cada fonte de caos entra, uma de cada vez (Instagram → WhatsApp → Agenda → Fechamento)
+    cards.forEach((c, i) => {
+      tl.to(c, { opacity: 1, x: 0, y: 0, ease: 'power3.out', duration: 1 }, i * 0.9);
+    });
+
+    // Fase 2 · convergência: tudo é puxado para o centro
+    const stageW = () => document.querySelector('.stage-grid').offsetWidth;
+    tl.addLabel('converge', '+=0.6');
+    cards.forEach((c) => {
+      const rect = () => {
+        const stage = document.querySelector('.stage-grid').getBoundingClientRect();
+        const r = c.getBoundingClientRect();
+        return {
+          x: (stage.left + stage.width / 2) - (r.left + r.width / 2),
+          y: (stage.top + stage.height / 2) - (r.top + r.height / 2)
+        };
+      };
+      tl.to(c, {
+        x: () => rect().x, y: () => rect().y,
+        scale: 0.55, rotate: 0, opacity: 0,
+        ease: 'power3.inOut', duration: 1.6
+      }, 'converge');
+    });
+
+    // Fase 3 · o site nasce do centro
+    tl.to('#labelAntes', { opacity: 0.3, ease: 'none', duration: 0.8 }, 'converge')
+      .to('#labelDepois', { opacity: 1, ease: 'none', duration: 0.8 }, 'converge+=0.8')
+      .to('#siteFrame', {
+        opacity: 1, scale: 1, y: 0,
+        ease: 'power3.out', duration: 1.6
+      }, 'converge+=0.9');
+  } else {
+    // Mobile: cartões entram em sequência, site no fim — sem pin
+    gsap.utils.toArray('.real-card, #siteFrame').forEach((el) => {
+      gsap.set(el, { opacity: 0, y: 30 });
+      gsap.to(el, {
+        opacity: 1, y: 0, duration: 0.6, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' }
+      });
+    });
+  }
+
+  // STICKY CTA mobile
+  if (isMobile) {
+    gsap.set('#stickyCta', { y: '110%' });
+    gsap.to('#stickyCta', {
+      y: '0%', duration: 0.6, ease: 'power3.out',
+      scrollTrigger: { trigger: '#pinStage', start: 'top 70%', toggleActions: 'play none none reverse' }
+    });
+  }
+})();
+
+// ── Tracking de cliques no WhatsApp (GA4) ──
+document.querySelectorAll('a[href*="wa.me/"]').forEach((link) => {
+  link.addEventListener('click', () => {
+    if (typeof gtag === 'function') {
+      gtag('event', 'whatsapp_click', {
+        'event_category': 'conversao',
+        'event_label': link.textContent.trim().slice(0, 50) || 'wa_float',
+        'value': 1
+      });
+    }
+  });
+});
+
+// ════ LEAD MODAL + SUPABASE ════
+(function(){
+  const SUPABASE_URL = "https://drskxoqkngaxguabfexv.supabase.co";
+  const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRyc2t4b3FrbmdheGd1YWJmZXh2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIzMDA5NDksImV4cCI6MjA5Nzg3Njk0OX0.kmguEsUVrpbLDIppwXIIroI7aGd1xBNjkWyu6UWp96A";
+
+  const client = (window.supabase && SUPABASE_ANON_KEY !== "SUA_CHAVE_AQUI")
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+    : null;
+
+  const overlay     = document.getElementById('leadModal');
+  const closeBtn    = document.getElementById('modalClose');
+  const form        = document.getElementById('leadForm');
+  const submitBtn   = document.getElementById('modalSubmit');
+  const errorBox    = document.getElementById('modalError');
+  const formState   = document.getElementById('modalFormState');
+  const successState= document.getElementById('modalSuccess');
+
+  function openModal(){
+    formState.style.display = 'block';
+    successState.classList.remove('show');
+    errorBox.classList.remove('show');
+    overlay.classList.add('active');
+    document.body.classList.add('modal-open');
+    setTimeout(() => {
+      const first = document.getElementById('lf-nome');
+      if (first) first.focus();
+    }, 320);
+  }
+
+  function closeModal(){
+    overlay.classList.remove('active');
+    document.body.classList.remove('modal-open');
+  }
+
+  // Abrir modal a partir de qualquer [data-lead]
+  document.querySelectorAll('[data-lead]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal();
+    });
+  });
+
+  // Fechar
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && overlay.classList.contains('active')) closeModal();
+  });
+
+  // Submissão
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorBox.classList.remove('show');
+
+    const data = {
+      nome:      form.nome.value.trim(),
+      whatsapp:  form.whatsapp.value.trim(),
+      email:     form.email.value.trim(),
+      instagram: form.instagram.value.trim() || null,
+      salao:     form.salao.value.trim(),
+      origem:    form.origem.value
+    };
+
+    // Validação simples
+    if (!data.nome || !data.whatsapp || !data.email || !data.salao) {
+      errorBox.textContent = 'Preencha nome, WhatsApp, email e nome do salão.';
+      errorBox.classList.add('show');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+      errorBox.textContent = 'Por favor verifique o seu email.';
+      errorBox.classList.add('show');
+      return;
+    }
+
+    if (!client) {
+      errorBox.textContent = 'Erro de configuração. Por favor, fale connosco no WhatsApp +351 932 021 790.';
+      errorBox.classList.add('show');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.classList.add('loading');
+
+    try {
+      const { error } = await client.from('leads').insert([data]);
+      if (error) throw error;
+
+      // Evento GA4
+      if (typeof gtag === 'function') {
+        gtag('event', 'lead_beautyos');
+      }
+
+      // Mostrar sucesso
+      form.reset();
+      formState.style.display = 'none';
+      successState.classList.add('show');
+    } catch (err) {
+      console.error('Erro ao submeter lead:', err);
+      errorBox.textContent = 'Ocorreu um erro ao enviar. Tente novamente ou fale connosco no WhatsApp +351 932 021 790.';
+      errorBox.classList.add('show');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('loading');
+    }
+  });
+})();
+</script>
+</body>
+</html>
