@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <!-- ── SEO básico ── -->
-<title>BeautyOS · Site Profissional para Salões em Portugal</title>
-<meta name="description" content="Site profissional + sistema de gestão para salões, barbearias, nail designers e clínicas de estética em Portugal. Mais clientes, menos caos. A partir de 299€.">
+<title>BeautyOS · Site + Sistema para Negócios de Beleza · Black Friday 149€</title>
+<meta name="description" content="Site profissional + sistema de gestão para salões, barbearias, nail designers, pestanas, clínicas de estética e studios em Portugal. Black Friday: 149€ + 9,90€/mês.">
 <meta name="keywords" content="site para salão, sistema de gestão salão, marcações online salão, software cabeleireiro Portugal, agenda online barbearia, site nail designer, gestão estética">
 <meta name="author" content="BeautyOS">
 <link rel="canonical" href="https://beautyos.pt/">
@@ -14,8 +14,8 @@
 <!-- ── Open Graph (WhatsApp, Facebook, LinkedIn) ── -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://beautyos.pt/">
-<meta property="og:title" content="BeautyOS · Site Profissional para Salões em Portugal">
-<meta property="og:description" content="Mais clientes, menos caos. Site + sistema de gestão para salões, barbearias e estética. A partir de 299€.">
+<meta property="og:title" content="Black Friday BeautyOS · Site + sistema por 149€ + 9,90€/mês">
+<meta property="og:description" content="Site profissional + sistema de marcações para salões, barbearias, nail designers, pestanas e estética. Black Friday: 149€ + 9,90€/mês.">
 <meta property="og:image" content="https://beautyos.pt/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,8 +24,8 @@
 
 <!-- ── Twitter Card ── -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="BeautyOS · Site Profissional para Salões">
-<meta name="twitter:description" content="Mais clientes, menos caos. Site + sistema de gestão para salões em Portugal.">
+<meta name="twitter:title" content="Black Friday BeautyOS · Site + sistema por 149€">
+<meta name="twitter:description" content="Site + sistema de marcações para negócios de beleza. Black Friday: 149€ + 9,90€/mês.">
 <meta name="twitter:image" content="https://beautyos.pt/og-image.jpg">
 
 <!-- ── Favicon ── -->
@@ -39,12 +39,12 @@
 {
   "@context": "https://schema.org",
   "@type": "Product",
-  "name": "BeautyOS · Site Profissional para Salões",
+  "name": "BeautyOS · Site + Sistema para Negócios de Beleza",
   "description": "Site profissional + sistema de gestão para salões, barbearias, nail designers e clínicas de estética em Portugal.",
   "brand": { "@type": "Brand", "name": "BeautyOS" },
   "offers": {
     "@type": "Offer",
-    "price": "299",
+    "price": "149",
     "priceCurrency": "EUR",
     "availability": "https://schema.org/InStock",
     "url": "https://beautyos.pt/"
@@ -100,6 +100,8 @@
     text-align:center;padding:.6rem 1rem;letter-spacing:.08em;
   }
   .urgency b{color:var(--accent);font-weight:600}
+  .urgency s,.was{opacity:.55;font-weight:400;font-size:.6em;margin-left:.25em;text-decoration-thickness:1px}
+  .urgency s{font-size:inherit}
 
   /* ── HERO ── */
   .hero{
@@ -902,39 +904,143 @@
   .urgency { font-size: .68rem; padding: .5rem .8rem; }
   .band-prices .b .val { font-size: 1.8rem !important; }
 }
+
+  /* ════ BLACK FRIDAY ════ */
+  :root{--bf-black:#0D0D0D;--bf-gold:#E8C27A;--bf-gold2:#B88A5A;--bf-hot:#FF3D68}
+  .bf-bar{display:block;text-decoration:none;background:var(--bf-black);color:#fff;font-size:.82rem;font-weight:600;letter-spacing:.06em;padding:.75rem 1rem;border-bottom:2px solid var(--bf-gold)}
+  .bf-bar b{color:var(--bf-gold)} .bf-bar s{color:rgba(255,255,255,.5)} .bf-bar u{color:var(--bf-gold);text-underline-offset:3px}
+  .bf-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--bf-hot);margin-right:.55rem;vertical-align:middle;animation:bfPulse 1.4s infinite}
+  @keyframes bfPulse{0%{box-shadow:0 0 0 0 rgba(255,61,104,.7)}70%{box-shadow:0 0 0 9px rgba(255,61,104,0)}100%{box-shadow:0 0 0 0 rgba(255,61,104,0)}}
+  .bf-badge{display:inline-block;background:var(--bf-black);color:var(--bf-gold);border:1px solid var(--bf-gold);font-size:.66rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;padding:.42rem .8rem;border-radius:99px}
+  .price-band .bf-badge{font-size:.78rem;padding:.55rem 1.1rem}
+  .bf-badge-sm{font-size:.52rem;padding:.2rem .5rem;letter-spacing:.16em;margin-bottom:.2rem}
+  .bf-save{display:inline-block;background:var(--bf-hot);color:#fff;font-size:.72rem;font-weight:800;padding:.42rem .75rem;border-radius:99px;letter-spacing:.02em}
+  .bf-top{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+
+  .hero-main{min-width:0}
+  .bf-card{background:linear-gradient(160deg,#1a1a1a,var(--bf-black) 55%);color:#fff;border-radius:28px;padding:1.9rem 1.8rem;position:relative;
+    box-shadow:0 30px 70px -25px rgba(0,0,0,.55),0 0 0 1px rgba(232,194,122,.35);max-width:430px;width:100%}
+  .bf-card::before{content:"";position:absolute;inset:-1px;border-radius:29px;padding:1px;background:linear-gradient(135deg,var(--bf-gold),transparent 40%,transparent 60%,var(--bf-gold2));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+  .bf-label{margin-top:1.1rem;font-size:.8rem;color:rgba(255,255,255,.7);font-weight:600}
+  .bf-price{display:flex;align-items:baseline;gap:1.2rem;margin-top:.3rem}
+  .bf-now{font-family:'Playfair Display',serif;font-size:clamp(3.6rem,6vw,4.6rem);font-weight:600;line-height:1;
+    background:linear-gradient(180deg,#F6DDA4,var(--bf-gold) 45%,var(--bf-gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .bf-price s,.bf-month s{color:rgba(255,255,255,.45);font-size:1.15rem;text-decoration-color:var(--bf-hot);text-decoration-thickness:2px}
+  .bf-sub{font-size:.74rem;color:rgba(255,255,255,.55);margin-top:.25rem}
+  .bf-month{display:flex;align-items:baseline;gap:.6rem;margin-top:.9rem}
+  .bf-month b{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:600;color:#fff}
+  .bf-month b small{font-family:'Manrope',sans-serif;font-size:.85rem;font-weight:600;color:rgba(255,255,255,.7)}
+  .bf-lock{margin-top:.5rem;font-size:.78rem;color:var(--bf-gold);font-weight:700}
+  .bf-list{list-style:none;margin:1.2rem 0 1.4rem;border-top:1px solid rgba(255,255,255,.12)}
+  .bf-list li{display:flex;gap:.65rem;padding:.55rem 0;font-size:.86rem;line-height:1.4;border-bottom:1px solid rgba(255,255,255,.08)}
+  .bf-list li::before{content:"✓";color:var(--bf-black);background:var(--bf-gold);width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:900;flex-shrink:0;margin-top:1px}
+  .bf-cta{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;text-decoration:none;font-weight:800;font-size:1rem;
+    color:var(--bf-black);background:linear-gradient(180deg,#F6DDA4,var(--bf-gold));border-radius:16px;padding:1.05rem 1.2rem;
+    box-shadow:0 12px 30px -10px rgba(232,194,122,.7);transition:transform .25s,box-shadow .25s}
+  .bf-cta:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px rgba(232,194,122,.9)}
+  .bf-cta-inline{display:inline-flex;width:auto;padding:1.1rem 2.2rem}
+  .bf-cta-sm{width:auto;font-size:.82rem;padding:.8rem 1.2rem;border-radius:99px;flex-shrink:0}
+  .bf-alt{display:block;width:100%;margin-top:.75rem;background:none;border:none;font:inherit;font-size:.8rem;color:inherit;opacity:.75;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .final .bf-alt{width:auto;display:inline}
+  .bf-fine{margin-top:.9rem;font-size:.68rem;color:rgba(255,255,255,.45);text-align:center}
+
+  .bf-offer{border:2px solid var(--bf-gold)!important;box-shadow:0 30px 70px -30px rgba(184,138,90,.55)}
+  .bf-offer .price-block .val{color:var(--ink)}
+  .bf-offer .price-block:first-child .val{background:linear-gradient(180deg,#C9973F,var(--bf-gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .bf-offer .price-block .val s,.band-prices s.was{-webkit-text-fill-color:#999;color:#999;text-decoration-color:var(--bf-hot);text-decoration-thickness:2px}
+  .bf-offer .bf-top{margin-bottom:.2rem}
+  .bf-offer .bf-cta{margin-top:.4rem}
+  .band-prices .b .val{color:var(--bf-gold)}
+  .band-prices s.was{-webkit-text-fill-color:rgba(255,255,255,.45);color:rgba(255,255,255,.45)}
+  .sticky-cta{background:rgba(13,13,13,.96);border-top:2px solid var(--bf-gold)}
+  .sticky-cta .s-price b{color:#fff}
+
+  @media (min-width:1025px){
+    .hero{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:3.5rem;align-items:center}
+    .hero h1{font-size:clamp(2.6rem,5.2vw,4.6rem)}
+    .hero .proof-strip{display:grid;grid-template-columns:repeat(3,1fr)}
+    .hero .proof-strip .p{margin-right:0;padding:1.2rem 1.4rem 1.2rem 0}
+    .hero .proof-strip .p + .p{padding-left:1.4rem}
+    .bf-card{padding:1.6rem 1.7rem}
+    .bf-list{margin:1rem 0 1.1rem}
+    .bf-list li{padding:.45rem 0}
+  }
+  @media (max-width:1024px){
+    .hero-main{display:contents}
+    .hero .eyebrow{order:1}.hero h1{order:2}.bf-card{order:3;margin:1.6rem 0 .4rem;max-width:520px}
+    .hero-sub{order:4}.hero-support{order:5}.hero-ctas{order:6}.proof-strip{order:7}
+  }
+  @media (max-width:768px){
+    .bf-bar{font-size:.72rem;letter-spacing:.03em;padding:.65rem .8rem}
+    .bf-card{padding:1.5rem 1.25rem;border-radius:22px}
+    .bf-card::before{border-radius:23px}
+    .bf-list li{font-size:.82rem}
+  }
+  .bf-h1{background:linear-gradient(180deg,#D9A955,#B88A5A 60%,#8E6334);-webkit-background-clip:text;background-clip:text;color:transparent!important;font-style:italic}
+  .hero-sub b{background:linear-gradient(transparent 60%,rgba(232,194,122,.55) 60%)}
+  .hero-ctas .bf-cta{box-shadow:0 14px 32px -12px rgba(184,138,90,.8)}
+  /* preço a piscar (estilo promo) */
+  @keyframes bfBlink{0%,100%{filter:brightness(1) drop-shadow(0 0 0 rgba(232,194,122,0));transform:scale(1)}
+    50%{filter:brightness(1.35) drop-shadow(0 0 14px rgba(232,194,122,.85));transform:scale(1.06)}}
+  @keyframes bfFlash{0%,100%{opacity:1}50%{opacity:.35}}
+  .bf-now,.bf-h1,.band-prices .b:first-child .val,.bf-offer .price-block:first-child .val{display:inline-block;animation:bfBlink 1.1s ease-in-out infinite;transform-origin:left center}
+  .bf-save,.bf-bar b:first-of-type{animation:bfFlash 1.1s steps(1,end) infinite}
+  .bf-bar .bf-dot{animation:bfPulse 1.1s infinite}
+  @media (prefers-reduced-motion: reduce){.bf-now,.bf-h1,.band-prices .val,.bf-offer .val,.bf-save,.bf-bar b{animation:none!important}}
 </style>
 </head>
 <body>
 
-<div class="urgency">Oferta de lançamento para os <b>primeiros 10 salões</b> · implementação personalizada</div>
+<a class="urgency bf-bar" href="#oferta"><span class="bf-dot"></span><b>BLACK FRIDAY</b> · Site + sistema por <b>149€</b> <s>299€</s> + <b>9,90€/mês</b> <s>29,90€</s> · <u>Ver oferta →</u></a>
 
 <!-- ════════ HERO ════════ -->
 <header class="hero">
-  <div class="eyebrow">Para salões, barbearias, nail designers e clínicas de estética</div>
+ <div class="hero-main">
+  <div class="eyebrow">Salões · Barbearias · Nail designers · Pestanas · Estética · Studios</div>
   <h1 class="display">
-    <span class="hit"><span>O seu salão perde clientes</span></span>
-    <span class="hit"><span><em>todos os dias</em> sem perceber.</span></span>
+    <span class="hit"><span>Site + sistema de marcações</span></span>
+    <span class="hit"><span>por <em class="bf-h1">149€.</em></span></span>
   </h1>
   <p class="hero-sub" data-hero-fade>
-    Mensagens perdidas no Instagram. Marcações esquecidas no caderno. Clientes que procuram no Google e não o encontram. Nós resolvemos tudo isto.
+    É <b>Black Friday</b> na BeautyOS. O seu negócio aparece no Google, as clientes marcam sozinhas a qualquer hora e a equipa vê a agenda no telemóvel — <b>por apenas 9,90€/mês</b>.
   </p>
   <p class="hero-support" data-hero-fade>
-    Um site profissional que aparece no Google + um sistema que organiza marcações, clientes e equipa. <b>Mais clientes. Menos caos. Sem mudar a forma como trabalha.</b>
+    Chega de responder a <b>«Quanto custa?»</b> e <b>«Tens vaga?»</b> o dia todo no Instagram. Menos tempo ao telemóvel, mais tempo para o que sabe fazer melhor.
   </p>
   <div class="hero-ctas" data-hero-fade>
-    <button type="button" class="btn btn-primary" data-lead>Receber Análise Gratuita</button>
-    <a class="btn btn-secondary" href="#prova">Ver exemplo real ↓</a>
+    <a class="bf-cta bf-cta-inline" href="https://wa.me/351932021790?text=Ol%C3%A1%2C%20quero%20a%20oferta%20Black%20Friday%20(149%E2%82%AC%20%2B%209%2C90%E2%82%AC%2Fm%C3%AAs)%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero os 149€ no WhatsApp →</a>
+    <a class="btn btn-secondary" href="#prova">Ver um caso real ↓</a>
   </div>
   <div class="proof-strip" data-hero-fade>
-    <div class="p"><b>Mais clientes</b><small>O cliente encontra-o no Google e marca sem ligar</small></div>
-    <div class="p"><b>Menos mensagens repetidas</b><small>"Quanto custa?" e "Tens vaga?" — o site responde por si</small></div>
-    <div class="p"><b>Equipa organizada</b><small>Cada profissional vê o seu dia no telemóvel</small></div>
+    <div class="p"><b>Encontrado no Google</b><small>Quem procura o seu serviço na zona chega até si</small></div>
+    <div class="p"><b>Marcações 24h</b><small>As clientes marcam sozinhas, mesmo quando está a trabalhar</small></div>
+    <div class="p"><b>Tudo num só lugar</b><small>Agenda, clientes, histórico e equipa no telemóvel</small></div>
   </div>
+ </div>
+ <aside class="bf-card" data-hero-fade aria-label="Oferta Black Friday">
+  <div class="bf-top"><span class="bf-badge">Black Friday</span><span class="bf-save">Poupa 150€</span></div>
+  <div class="bf-label">Tudo o que o seu negócio de beleza precisa</div>
+  <div class="bf-price"><span class="bf-now">149€</span><s>299€</s></div>
+  <div class="bf-sub">implementação completa · pagamento único</div>
+  <div class="bf-month"><b>+ 9,90€<small>/mês</small></b><s>29,90€</s></div>
+  <div class="bf-lock">🔒 A mensalidade mantém-se enquanto for cliente</div>
+  <ul class="bf-list">
+   <li><span><b>Site profissional</b> com a sua marca, pronto para o Google</span></li>
+   <li><span><b>Marcações online 24h</b>, sem trocas de mensagens</span></li>
+   <li><span><b>Ficha de cada cliente</b>, com histórico de serviços</span></li>
+   <li><span><b>Agenda da equipa</b> no telemóvel de cada profissional</span></li>
+   <li><span><b>Relatórios, formação e suporte</b> por WhatsApp</span></li>
+  </ul>
+  <a class="bf-cta" href="https://wa.me/351932021790?text=Ol%C3%A1%2C%20quero%20a%20oferta%20Black%20Friday%20(149%E2%82%AC%20%2B%209%2C90%E2%82%AC%2Fm%C3%AAs)%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero a oferta no WhatsApp →</a>
+  <button type="button" class="bf-alt" data-lead>ou receber primeiro uma análise gratuita</button>
+  <div class="bf-fine">Sem fidelização · domínio em seu nome, com custo anual à parte</div>
+ </aside>
 </header>
 
 <div class="marquee">
   <div class="marquee-track" id="marqueeTrack">
-    <span><i>●</i>Salões</span><span><i>●</i>Barbearias</span><span><i>●</i>Nail designers</span><span><i>●</i>Clínicas de estética</span><span><i>●</i>Studios</span><span><i>●</i>Cabeleireiros</span><span><i>●</i>Salões</span><span><i>●</i>Barbearias</span><span><i>●</i>Nail designers</span><span><i>●</i>Clínicas de estética</span><span><i>●</i>Studios</span><span><i>●</i>Cabeleireiros</span>
+    <span><i>●</i>Salões</span><span><i>●</i>Barbearias</span><span><i>●</i>Nail designers</span><span><i>●</i>Clínicas de estética</span><span><i>●</i>Pestanas</span><span><i>●</i>Studios</span><span><i>●</i>Cabeleireiros</span><span><i>●</i>Salões</span><span><i>●</i>Barbearias</span><span><i>●</i>Nail designers</span><span><i>●</i>Clínicas de estética</span><span><i>●</i>Pestanas</span><span><i>●</i>Studios</span><span><i>●</i>Cabeleireiros</span>
   </div>
 </div>
 
@@ -943,7 +1049,7 @@
   <div class="pin-stage" id="pinStage">
     <div class="pin-inner">
       <h2 class="display pin-title">
-        <span id="labelAntes">Hoje, o seu salão vive assim.</span>
+        <span id="labelAntes">Hoje, o seu negócio vive assim.</span>
         <span class="t-depois" id="labelDepois"> Finalmente, tudo num único lugar.</span>
       </h2>
       <div class="stage-grid">
@@ -1158,11 +1264,11 @@
 
 <!-- ════════ FAIXA DE PREÇO ════════ -->
 <div class="price-band">
-  <div class="sec-eyebrow" data-reveal>Site Profissional para Salões</div>
-  <h3 data-reveal>Mais clientes. Menos caos. <em>Por menos de 30€/mês.</em></h3>
+  <div class="sec-eyebrow" data-reveal><span class="bf-badge">Black Friday</span></div>
+  <h3 data-reveal>Agenda cheia, zero caos. <em>Por menos de 10€/mês.</em></h3>
   <div class="band-prices" data-reveal>
-    <div class="b"><div class="val">299€</div><div class="lbl">Implementação completa</div></div>
-    <div class="b"><div class="val">29,90€<span>/mês</span></div><div class="lbl">Manutenção, alojamento e suporte</div></div>
+    <div class="b"><div class="val">149€ <s class="was">299€</s></div><div class="lbl">Implementação completa · Black Friday</div></div>
+    <div class="b"><div class="val">9,90€<span>/mês</span> <s class="was">29,90€</s></div><div class="lbl">Manutenção, alojamento e suporte</div></div>
   </div>
 </div>
 
@@ -1535,7 +1641,7 @@
 <!-- ════════ PROVA SOCIAL ════════ -->
 <section class="social" id="prova">
   <div class="sec-eyebrow" data-reveal>Quem já usa</div>
-  <h2 class="display" data-reveal>Veja um salão a faturar <em>com a nossa solução.</em></h2>
+  <h2 class="display" data-reveal>Começou com um cliente real. <em>Agora é a sua vez.</em></h2>
   <p class="sec-sub" data-reveal>O Neiva Souza Beauty utiliza o sistema há vários meses. Os números abaixo são reais.</p>
 
   <div class="social-card" data-reveal>
@@ -1568,18 +1674,18 @@
 <!-- ════════ OFERTA ════════ -->
 <section class="offer" id="oferta">
   <div class="sec-eyebrow" data-reveal>A oferta</div>
-  <h2 class="display" data-reveal>Tudo o que precisa para <em>vender mais.</em></h2>
-  <div class="offer-card" data-reveal>
-    <span class="offer-tag">Implementação completa</span>
-    <div class="product">Site Profissional para Salões</div>
+  <h2 class="display" data-reveal>Metade do preço. <em>Tudo incluído.</em></h2>
+  <div class="offer-card bf-offer" data-reveal>
+    <div class="bf-top"><span class="bf-badge">Black Friday</span><span class="bf-save">Poupa 150€ + 20€/mês</span></div>
+    <div class="product">Site + Sistema BeautyOS</div>
     <div class="price-row">
       <div class="price-block">
-        <div class="val">299€</div>
+        <div class="val">149€ <s class="was">299€</s></div>
         <div class="lbl">Implementação completa</div>
       </div>
       <div class="price-block">
-        <div class="val">29,90€<span>/mês</span></div>
-        <div class="lbl">Manutenção, alojamento e suporte</div>
+        <div class="val">9,90€<span>/mês</span> <s class="was">29,90€</s></div>
+        <div class="lbl">Manutenção, alojamento e suporte · mantém-se enquanto for cliente</div>
       </div>
     </div>
     <div class="bonus-label">Inclui gratuitamente</div>
@@ -1592,7 +1698,8 @@
       <li>Formação inicial</li>
       <li>Suporte de arranque</li>
     </ul>
-    <button type="button" class="btn btn-primary" data-lead>Receber Análise Gratuita</button>
+    <a class="bf-cta" href="https://wa.me/351932021790?text=Ol%C3%A1%2C%20quero%20a%20oferta%20Black%20Friday%20(149%E2%82%AC%20%2B%209%2C90%E2%82%AC%2Fm%C3%AAs)%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero a oferta no WhatsApp →</a>
+    <button type="button" class="bf-alt" data-lead>ou receber primeiro uma análise gratuita</button>
     <span class="micro">Recebe diagnóstico personalizado em 48h · sem compromisso · ou fala já no WhatsApp <a href="https://wa.me/351932021790" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;text-decoration:none">+351 932 021 790</a></span>
   </div>
 </section>
@@ -1605,18 +1712,18 @@
   <div class="faq-list" data-reveal>
 
     <details>
-      <summary>O que está incluído nos 299€ de implementação?</summary>
-      <div class="a">Tudo o que é necessário para o seu salão ficar online e organizado: o site profissional personalizado com a sua marca, a configuração do sistema de marcações e gestão, a área da equipa, a formação inicial e o suporte de arranque. É um valor único — paga uma vez.</div>
+      <summary>O que está incluído nos 149€ de implementação?</summary>
+      <div class="a">Tudo o que é necessário para o seu negócio ficar online e organizado: o site profissional personalizado com a sua marca, a configuração do sistema de marcações e gestão, a área da equipa, a formação inicial e o suporte de arranque. É um valor único — paga uma vez.</div>
     </details>
 
     <details>
-      <summary>O que cobre a mensalidade de 29,90€?</summary>
-      <div class="a">O alojamento do site e do sistema, as atualizações, a manutenção técnica e o suporte direto por WhatsApp. É o que mantém tudo a funcionar todos os dias, sem que tenha de se preocupar com a parte técnica.</div>
+      <summary>O que cobre a mensalidade de 9,90€?</summary>
+      <div class="a">O alojamento do site e do sistema, as atualizações, a manutenção técnica e o suporte direto por WhatsApp. É o que mantém tudo a funcionar todos os dias, sem que tenha de se preocupar com a parte técnica. Na campanha Black Friday, a mensalidade fica em 9,90€ (em vez de 29,90€) e mantém-se enquanto for cliente.</div>
     </details>
 
     <details>
       <summary>O domínio (o endereço do site) está incluído?</summary>
-      <div class="a">O domínio é registado <b>em nome do seu salão</b> — é seu, não nosso — e tem um custo anual pago ao registador de domínios. <b>Importante saber:</b> o primeiro ano costuma ter um preço promocional baixo, e a renovação anual é feita ao preço normal de tabela do registador (na ordem das dezenas de euros por ano, conforme a extensão escolhida). Nós tratamos de toda a parte técnica e avisamos antes de cada renovação. As condições exatas ficam por escrito antes de começarmos — sem surpresas.</div>
+      <div class="a">O domínio é registado <b>em nome do seu negócio</b> — é seu, não nosso — e tem um custo anual pago ao registador de domínios. <b>Importante saber:</b> o primeiro ano costuma ter um preço promocional baixo, e a renovação anual é feita ao preço normal de tabela do registador (na ordem das dezenas de euros por ano, conforme a extensão escolhida). Nós tratamos de toda a parte técnica e avisamos antes de cada renovação. As condições exatas ficam por escrito antes de começarmos — sem surpresas.</div>
     </details>
 
     <details>
@@ -1626,7 +1733,7 @@
 
     <details>
       <summary>Quanto tempo demora até estar online?</summary>
-      <div class="a">Para os primeiros 10 salões da oferta de lançamento, a implementação é personalizada e acompanhada de perto — normalmente o site e o sistema ficam a funcionar em poucos dias após recebermos os conteúdos do salão (serviços, preços, fotografias).</div>
+      <div class="a">A implementação é personalizada e acompanhada de perto — normalmente o site e o sistema ficam a funcionar em poucos dias após recebermos os seus conteúdos (serviços, preços, fotografias).</div>
     </details>
 
     <details>
@@ -1636,7 +1743,7 @@
 
     <details>
       <summary>Os dados dos meus clientes são meus?</summary>
-      <div class="a">Sim, sempre. O histórico de clientes, marcações e faturação pertence ao seu salão. Tratamos os dados de acordo com o RGPD e, se um dia sair, leva tudo consigo.</div>
+      <div class="a">Sim, sempre. O histórico de clientes, marcações e faturação pertence ao seu negócio. Tratamos os dados de acordo com o RGPD e, se um dia sair, leva tudo consigo.</div>
     </details>
 
     <details>
@@ -1646,7 +1753,7 @@
 
     <details>
       <summary>O site é adaptado à minha marca?</summary>
-      <div class="a">Completamente. Cores, logótipo, fotografias e identidade do seu salão — o objetivo é que pareça <b>seu</b>, não um modelo igual aos outros.</div>
+      <div class="a">Completamente. Cores, logótipo, fotografias e identidade do seu negócio — o objetivo é que pareça <b>seu</b>, não um modelo igual aos outros.</div>
     </details>
 
   </div>
@@ -1655,17 +1762,18 @@
 <!-- ════════ CTA FINAL ════════ -->
 <section class="final">
   <div class="sec-eyebrow" data-reveal>O próximo passo</div>
-  <h2 class="display" data-reveal>Pare de perder clientes <em>esta semana.</em></h2>
-  <p data-reveal>Em poucos dias o seu salão tem site profissional, é encontrado no Google, recebe marcações online e organiza a equipa. Sem fidelização. Sem complicação. Falamos no WhatsApp.</p>
-  <a class="btn btn-primary" data-reveal href="#" data-lead>Receber Análise Gratuita</a>
+  <h2 class="display" data-reveal>149€ para pôr o seu negócio <em>a outro nível.</em></h2>
+  <p data-reveal>Em poucos dias tem site profissional, aparece no Google, recebe marcações online e organiza a equipa. 149€ de implementação + 9,90€/mês, que se mantêm enquanto for cliente. Sem fidelização.</p>
+  <a class="bf-cta bf-cta-inline" data-reveal href="https://wa.me/351932021790?text=Ol%C3%A1%2C%20quero%20a%20oferta%20Black%20Friday%20(149%E2%82%AC%20%2B%209%2C90%E2%82%AC%2Fm%C3%AAs)%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero a oferta Black Friday →</a>
+  <p style="margin-top:.9rem" data-reveal><button type="button" class="bf-alt" data-lead>ou receber primeiro uma análise gratuita</button></p>
   <p style="margin-top:1.2rem;font-size:.8rem;color:var(--dim)" data-reveal>📱 +351 932 021 790 · resposta direta, sem formulários</p>
 </section>
 
-<footer>Site Profissional para Salões · Por BeautyOS · Feito em Portugal · Contacto: +351 932 021 790</footer>
+<footer>Site + sistema para negócios de beleza · BeautyOS · Feito em Portugal · Contacto: +351 932 021 790</footer>
 
 <div class="sticky-cta" id="stickyCta">
-  <div class="s-price"><b>299€ + 29,90€/mês</b>Site + sistema · sem fidelização</div>
-  <a class="btn btn-primary" href="#" data-lead>Receber Análise</a>
+  <div class="s-price"><span class="bf-badge bf-badge-sm">Black Friday</span><b>149€ + 9,90€/mês</b></div>
+  <a class="bf-cta bf-cta-sm" href="https://wa.me/351932021790?text=Ol%C3%A1%2C%20quero%20a%20oferta%20Black%20Friday%20(149%E2%82%AC%20%2B%209%2C90%E2%82%AC%2Fm%C3%AAs)%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero a oferta</a>
 </div>
 
 <!-- ════════ LEAD MODAL ════════ -->
@@ -1675,7 +1783,7 @@
 
     <div class="modal-form-state" id="modalFormState">
       <div class="modal-eyebrow">Análise gratuita</div>
-      <h2 class="modal-title" id="modalTitle">Vamos analisar o seu <em>salão</em> em 48h.</h2>
+      <h2 class="modal-title" id="modalTitle">Vamos analisar o seu <em>negócio</em> em 48h.</h2>
       <p class="modal-sub">Recebe um diagnóstico personalizado por WhatsApp: o que está a perder, o que pode ganhar e como.</p>
 
       <div class="modal-error" id="modalError"></div>
@@ -1698,7 +1806,7 @@
           <input type="text" id="lf-instagram" name="instagram" placeholder="@oseu_salao">
         </div>
         <div class="field">
-          <label for="lf-salao">Nome do salão</label>
+          <label for="lf-salao">Nome do negócio</label>
           <input type="text" id="lf-salao" name="salao" required placeholder="Belle Hair &amp; Beauty">
         </div>
         <input type="hidden" name="origem" value="beautyos.pt">
@@ -1716,13 +1824,13 @@
     <div class="modal-success" id="modalSuccess">
       <div class="check">✓</div>
       <h3>Recebemos o seu pedido.</h3>
-      <p>Vamos analisar o seu salão e entrar em contacto.</p>
+      <p>Vamos analisar o seu negócio e entrar em contacto.</p>
     </div>
   </div>
 </div>
 
 <!-- Botão flutuante WhatsApp -->
-<a class="wa-float" href="https://wa.me/351932021790?text=Ol%C3%A1%2C%20quero%20o%20meu%20site%20profissional%20para%20o%20meu%20sal%C3%A3o." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+<a class="wa-float" href="https://wa.me/351932021790?text=Ol%C3%A1%2C%20quero%20a%20oferta%20Black%20Friday%20(149%E2%82%AC%20%2B%209%2C90%E2%82%AC%2Fm%C3%AAs)%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
   <span class="wa-float-text">Falar agora<small>Resposta em minutos</small></span>
 </a>
@@ -1928,7 +2036,7 @@ document.querySelectorAll('a[href*="wa.me/"]').forEach((link) => {
 
     // Validação simples
     if (!data.nome || !data.whatsapp || !data.email || !data.salao) {
-      errorBox.textContent = 'Preencha nome, WhatsApp, email e nome do salão.';
+      errorBox.textContent = 'Preencha nome, WhatsApp, email e nome do negócio.';
       errorBox.classList.add('show');
       return;
     }
