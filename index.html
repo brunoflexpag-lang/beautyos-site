@@ -1970,10 +1970,10 @@
   const isMobile = window.matchMedia('(max-width:768px)').matches;
 
   // HERO suave
-  gsap.set('.hit span', { yPercent: 110 });
+  gsap.set('.hit > span', { yPercent: 110 });
   gsap.set('[data-hero-fade]', { opacity: 0, y: 24 });
   gsap.timeline({ defaults: { ease: 'expo.out' } })
-    .to('.hit span', { yPercent: 0, duration: 1.1, stagger: 0.14 }, 0.15)
+    .to('.hit > span', { yPercent: 0, duration: 1.1, stagger: 0.14 }, 0.15)
     .to('[data-hero-fade]', { opacity: 1, y: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out' }, '-=0.6');
 
   gsap.to('#marqueeTrack', { xPercent: -50, duration: 30, ease: 'none', repeat: -1 });
