@@ -1061,6 +1061,53 @@
   .final .bf-alt{color:#fff}
   .ns-num{color:var(--fuchsia)}
   a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--lemon);outline-offset:3px}
+
+  /* ═══ Telemóvel da noite (hero) ═══ */
+  .night-phone{position:relative;width:min(360px,100%);justify-self:center}
+  .np-screen{background:var(--plum);color:#fff;border-radius:38px;padding:18px 16px 20px;
+    box-shadow:0 0 0 8px #1a0619,0 40px 80px -25px rgba(43,10,46,.8);min-height:470px;position:relative;overflow:hidden}
+  .np-status{display:flex;justify-content:space-between;font-size:.78rem;font-weight:700;padding:0 8px 12px;opacity:.9}
+  .np-batt{letter-spacing:2px;font-size:.5rem;color:var(--lemon)}
+  .np-head{display:flex;justify-content:space-between;align-items:center;padding:0 6px 12px}
+  .np-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.25rem}
+  .np-badge{background:var(--fuchsia);color:#fff;font-weight:800;font-size:.8rem;min-width:26px;height:26px;border-radius:99px;
+    display:inline-flex;align-items:center;justify-content:center}
+  .np-ok{background:var(--lemon);color:var(--plum);font-weight:800;font-size:.75rem;padding:.3rem .65rem;border-radius:99px}
+  .np-list{list-style:none;display:grid;gap:10px}
+  .np-item{position:relative;height:92px;perspective:900px}
+  .np-msg,.np-book{position:absolute;inset:0;border-radius:18px;padding:12px 14px;backface-visibility:hidden;
+    transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .5s}
+  .np-msg{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14)}
+  .np-msg b{display:block;font-size:.84rem;margin-top:2px}
+  .np-msg p{font-size:.92rem;margin-top:2px;color:#fff}
+  .np-msg time{position:absolute;top:12px;right:14px;font-size:.7rem;opacity:.6}
+  .np-app{font-size:.66rem;font-weight:800;padding:.12rem .45rem;border-radius:6px}
+  .np-app.ig{background:var(--fuchsia)} .np-app.wa{background:#25D366;color:#0b3d1f}
+  .np-book{background:#fff;color:var(--plum);display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;
+    transform:rotateX(-90deg);opacity:0}
+  .np-hour{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.3rem;color:var(--fuchsia)}
+  .np-book b{display:block;font-size:.95rem} .np-book small{color:var(--dim);font-size:.78rem}
+  .np-book i{font-style:normal;background:var(--lemon);color:var(--plum);width:30px;height:30px;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;font-weight:900}
+  .np-foot{margin-top:14px;text-align:center;font-size:.86rem;font-weight:600;color:rgba(255,255,255,.8);min-height:1.2em}
+  .np-replay{display:block;margin:14px auto 0;background:none;border:none;color:#fff;font:inherit;font-size:.82rem;
+    text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:0;transition:opacity .4s}
+  .night-phone.done .np-replay{opacity:.85}
+
+  /* estados */
+  .night-phone [data-day]{display:none}
+  .night-phone.day [data-day]{display:revert} .night-phone.day [data-night]{display:none}
+  .night-phone.day .np-head .np-ok,.night-phone.day .np-head .np-title[data-day]{display:inline-flex}
+  .night-phone.day .np-screen{background:linear-gradient(180deg,var(--plum),#4a1446)}
+  .night-phone .np-item.in .np-msg{animation:npIn .55s cubic-bezier(.22,1,.36,1) both}
+  .night-phone .np-item:not(.in) .np-msg{opacity:0;transform:translateY(-14px)}
+  .night-phone .np-item.flip .np-msg{transform:rotateX(90deg);opacity:0}
+  .night-phone .np-item.flip .np-book{transform:rotateX(0);opacity:1}
+  @keyframes npIn{from{opacity:0;transform:translateY(-14px) scale(.97)}to{opacity:1;transform:none}}
+  @media (max-width:1024px){.night-phone{order:3;margin:1.8rem auto .6rem}}
+  @media (prefers-reduced-motion: reduce){
+    .np-msg,.np-book{transition:none}.night-phone .np-item.in .np-msg{animation:none}
+  }
 </style>
 </head>
 <body>
@@ -1092,23 +1139,31 @@
     <div class="p"><b>Tudo num só lugar</b><small>Agenda, clientes, histórico e equipa no telemóvel</small></div>
   </div>
  </div>
- <aside class="bf-card" data-hero-fade aria-label="Preço BeautyOS">
-  <div class="bf-top"><span class="bf-badge">Tudo incluído</span></div>
-  <div class="bf-label">Site + sistema de marcações</div>
-  <div class="bf-price"><span class="bf-now">149€</span></div>
-  <div class="bf-sub">implementação completa · pagamento único</div>
-  <div class="bf-month"><b>+ 9,90€<small>/mês</small></b></div>
-  <div class="bf-lock">Os 9,90€ mantêm-se enquanto for cliente</div>
-  <ul class="bf-list">
-   <li><span><b>Site profissional</b> com a sua marca, pronto para o Google</span></li>
-   <li><span><b>Marcações online 24h</b>, sem trocas de mensagens</span></li>
-   <li><span><b>Ficha de cada cliente</b>, com histórico de serviços</span></li>
-   <li><span><b>Agenda da equipa</b> no telemóvel de cada profissional</span></li>
-   <li><span><b>Relatórios, formação e suporte</b> por WhatsApp</span></li>
-  </ul>
-  <a class="bf-cta" href="https://wa.me/351932021790?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20o%20site%20%2B%20sistema%20de%20marca%C3%A7%C3%B5es%20da%20BeautyOS%20%28149%E2%82%AC%20%2B%209%2C90%E2%82%AC/m%C3%AAs%29%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero o meu site no WhatsApp</a>
-  <button type="button" class="bf-alt" data-lead>ou receber primeiro uma análise gratuita</button>
-  <div class="bf-fine">Sem fidelização · domínio em seu nome, com custo anual à parte</div>
+ <aside class="night-phone" id="nightPhone" aria-label="Exemplo: mensagens da noite que passam a marcações confirmadas">
+  <div class="np-screen">
+   <div class="np-status"><span class="np-clock">23:47</span><span class="np-batt" aria-hidden="true">●●●</span></div>
+   <div class="np-head">
+     <span class="np-title" data-night>Por responder</span><span class="np-title" data-day>Agenda de amanhã</span>
+     <span class="np-badge" data-night>3</span><span class="np-ok" data-day>3 marcadas</span>
+   </div>
+   <ul class="np-list">
+    <li class="np-item">
+      <div class="np-msg"><span class="np-app ig">Instagram</span><b>ana.nails</b><p>Tens vaga amanhã? 💅</p><time>23:47</time></div>
+      <div class="np-book"><span class="np-hour">10:00</span><span><b>Ana</b><small>Unhas de gel</small></span><i>✓</i></div>
+    </li>
+    <li class="np-item">
+      <div class="np-msg"><span class="np-app wa">WhatsApp</span><b>Rita Matos</b><p>Quanto custa o gel? E sábado?</p><time>23:52</time></div>
+      <div class="np-book"><span class="np-hour">11:30</span><span><b>Rita</b><small>Gel + manutenção</small></span><i>✓</i></div>
+    </li>
+    <li class="np-item">
+      <div class="np-msg"><span class="np-app wa">WhatsApp</span><b>Sofia</b><p>Olá?? 😅</p><time>00:14</time></div>
+      <div class="np-book"><span class="np-hour">15:00</span><span><b>Sofia</b><small>Pestanas volume</small></span><i>✓</i></div>
+    </li>
+   </ul>
+   <p class="np-foot" data-night>A dormir. 3 clientes à espera.</p>
+   <p class="np-foot" data-day>Marcaram sozinhas. Ninguém ficou à espera.</p>
+  </div>
+  <button type="button" class="np-replay" id="npReplay">Ver outra vez</button>
  </aside>
 </header>
 
@@ -2175,6 +2230,47 @@ document.querySelectorAll('a[href*="wa.me/"]').forEach((link) => {
       submitBtn.disabled = false;
       submitBtn.classList.remove('loading');
     }
+  });
+})();
+</script>
+
+<script>
+/* Telemóvel da noite + contagem dos números */
+(function(){
+  var ph=document.getElementById('nightPhone'); if(!ph) return;
+  var items=[].slice.call(ph.querySelectorAll('.np-item')), clock=ph.querySelector('.np-clock'),
+      badge=ph.querySelector('.np-badge'), timers=[];
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function at(ms,fn){timers.push(setTimeout(fn,ms))}
+  function reset(){timers.forEach(clearTimeout);timers=[];ph.classList.remove('day','done');
+    items.forEach(function(i){i.classList.remove('in','flip')});clock.textContent='23:47';badge.textContent='0'}
+  function finalState(){ph.classList.add('day','done');clock.textContent='08:30';
+    items.forEach(function(i){i.classList.add('in','flip')})}
+  function play(){
+    reset(); if(reduce){finalState();return}
+    var times=['23:47','23:52','00:14'];
+    items.forEach(function(it,k){at(600+k*900,function(){it.classList.add('in');clock.textContent=times[k];badge.textContent=String(k+1)})});
+    at(4300,function(){ph.classList.add('day');clock.textContent='08:30'});
+    items.forEach(function(it,k){at(4700+k*450,function(){it.classList.add('flip')})});
+    at(6400,function(){ph.classList.add('done')});
+  }
+  document.getElementById('npReplay').addEventListener('click',play);
+  if('IntersectionObserver' in window){
+    var seen=false; new IntersectionObserver(function(e,o){if(e[0].isIntersecting&&!seen){seen=true;play();o.disconnect()}},{threshold:.35}).observe(ph);
+  } else play();
+
+  // contagem
+  var nums=[].slice.call(document.querySelectorAll('.facts .n'));
+  nums.forEach(function(n){
+    var node=n.firstChild; if(!node||node.nodeType!==3) return;
+    var m=node.textContent.match(/^(\d+)(.*)$/); if(!m) return;
+    var target=+m[1], suffix=m[2];
+    if(reduce||!('IntersectionObserver' in window)) return;
+    node.textContent='0'+suffix;
+    new IntersectionObserver(function(e,o){ if(!e[0].isIntersecting) return; o.disconnect();
+      var t0=null; function step(t){ if(!t0)t0=t; var p=Math.min((t-t0)/1100,1), v=Math.round(target*(1-Math.pow(1-p,3)));
+        node.textContent=v+suffix; if(p<1) requestAnimationFrame(step)} requestAnimationFrame(step)
+    },{threshold:.6}).observe(n);
   });
 })();
 </script>
